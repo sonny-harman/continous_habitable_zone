@@ -1,0 +1,20 @@
+# Approximate main-sequence dwarf values (after Mamajek's "Modern Mean Dwarf Stellar Color
+# and Effective Temperature Sequence"). Typed from memory: verify, or replace with the table.
+spt,teff_K,lum_Lsun,mass_Msun
+F0V,7220,5.8,1.6
+F2V,6810,3.3,1.46
+F5V,6510,2.5,1.33
+F8V,6170,1.6,1.18
+G2V,5770,1.0,1.0
+G8V,5490,0.69,0.92
+K0V,5270,0.46,0.88
+K2V,5040,0.37,0.82
+K5V,4410,0.16,0.69
+K7V,4050,0.09,0.63
+M0V,3850,0.072,0.57
+M2V,3550,0.029,0.40
+M3V,3410,0.019,0.37
+M4V,3200,0.0087,0.23
+M5V,3030,0.0030,0.16
+M6V,2850,0.0022,0.10
+M7V,2650,0.0011,0.09
