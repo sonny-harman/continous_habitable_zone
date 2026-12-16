@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import matplotlib.pyplot as plt
 
-from .limits import LIMITS, hz_flux, planet_flux
+from .limits import LIMITS, hz_flux, S_EARTH
 from .planets import Planet, load_planets
 
 
@@ -26,20 +26,23 @@ class PlotConfig:
     bands: list = field(default_factory=lambda: [OPTIMISTIC, CONSERVATIVE])
     planets: list | None = None            # None -> load_planets() defaults
     teff_range: tuple = (2400.0, 7200.0)
-    flux_range: tuple = (150.0, 12000.0)   # W/m^2
+    flux_range: tuple = (0.1, 2.5)         # S/S_earth (Earth = 1366 W/m^2)
     invert_x: bool = True                  # high flux on the left (distance grows to the right)
     log_x: bool = True
     show_labels: bool = True
+    show_legend: bool = False
+    show_wm2_axis: bool = True             # secondary top axis in W/m^2
     show_limit_lines: bool = False
     secondary_axis: str = "spt"            # "spt" | "mass" | None
-    title: str = "Habitable zone: stellar temperature vs. instellation"
+    title: str = ""
     figsize: tuple = (9, 6.5)
     dark: bool = False
 
 
 def _planet_style(group):
     return {"Solar System": dict(marker="o", color="#1f77b4"),
-            "Exoplanet": dict(marker="D", color="#d62728")}.get(group, dict(marker="s", color="k"))
+            "Exoplanet": dict(marker="D", color="#d62728"),
+            "Archive": dict(marker="o", color="#ff7f0e", s=18)}.get(group, dict(marker="s", color="k"))
 
 
 def make_figure(cfg: PlotConfig | None = None, ax=None):
@@ -66,10 +69,11 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
     seen = set()
     for p in planets:
         st = _planet_style(p.group)
-        ax.scatter(planet_flux(p.lum, p.a), p.teff, s=45, zorder=5, edgecolor="k", linewidth=0.5,
-                   label=None if p.group in seen else p.group, **st)
+        ax.scatter(p.flux, p.teff, zorder=5, edgecolor="k", linewidth=0.5,
+                   label=None if p.group in seen else p.group, **{"s": 45, **st})
         seen.add(p.group)
     if cfg.show_labels:
+        planets = [p for p in planets if p.group != "Archive"]  # archive points are unlabelled
         # one label per host star (e.g. "TRAPPIST-1 e,f,g"); Solar System planets labelled singly
         hosts = {}
         for p in planets:
@@ -79,7 +83,7 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
             text = first.name
             if len(ps) > 1:
                 text = f"{first.host} " + ",".join(q.name.removeprefix(first.host).strip() for q in ps)
-            ax.annotate(text, (planet_flux(ps[-1].lum, ps[-1].a), first.teff), xytext=(6, 5), textcoords="offset points",
+            ax.annotate(text, (max(q.flux for q in ps), first.teff), xytext=(6, 5), textcoords="offset points",
                         fontsize=7, zorder=6)
 
     ax.set_xscale("log" if cfg.log_x else "linear")
@@ -88,15 +92,25 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
     if cfg.log_x:
         from matplotlib.ticker import FixedLocator, FixedFormatter, NullLocator
         lo, hi = cfg.flux_range
-        ticks = [t for t in (100, 200, 300, 500, 1000, 2000, 3000, 5000, 10000, 20000) if lo <= t <= hi]
+        ticks = [t for t in (0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.5, 2, 3, 5, 10) if lo <= t <= hi]
         ax.xaxis.set_major_locator(FixedLocator(ticks))
         ax.xaxis.set_major_formatter(FixedFormatter([f"{t:,}" for t in ticks]))
         ax.xaxis.set_minor_locator(NullLocator())
-    ax.set_xlabel("Instellation (W/m$^2$)")
+    ax.set_xlabel("Instellation (S/S$_\\oplus$, Earth = 1366 W/m$^2$)")
     ax.set_ylabel("Stellar effective temperature (K)")
     ax.set_title(cfg.title)
-    ax.legend(loc="upper left" if cfg.invert_x else "upper right", fontsize=8, framealpha=0.9)
+    if cfg.show_legend:
+        ax.legend(loc="upper left" if cfg.invert_x else "upper right", fontsize=8, framealpha=0.9)
 
+    if cfg.show_wm2_axis:
+        top = ax.secondary_xaxis("top", functions=(lambda x: x * S_EARTH, lambda x: x / S_EARTH))
+        top.set_xlabel("Instellation (W/m$^2$)")
+        if cfg.log_x:
+            wt = [w for w in (200, 300, 500, 1000, 2000, 3000)
+                  if cfg.flux_range[0] <= w / S_EARTH <= cfg.flux_range[1]]
+            top.xaxis.set_major_locator(FixedLocator(wt))
+            top.xaxis.set_major_formatter(FixedFormatter([f"{w:,}" for w in wt]))
+            top.xaxis.set_minor_locator(NullLocator())
     if cfg.secondary_axis == "spt":
         from .stars import main_sequence
         t = main_sequence()

@@ -14,6 +14,11 @@ class Planet:
     teff: float
     lum: float
     a: float
+    insol: float | None = None      # S/S_earth, if known directly (e.g. from the archive)
+
+    @property
+    def flux(self):
+        return self.insol if self.insol is not None else self.lum / self.a ** 2
 
 
 def load_planets(path=_CSV, names=None, groups=None):

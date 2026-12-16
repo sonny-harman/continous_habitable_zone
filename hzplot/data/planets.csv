@@ -1,6 +1,5 @@
 # name,group,host,teff_K,lum_Lsun,a_AU   -- approximate; verify against the NASA Exoplanet Archive.
 name,group,host,teff_K,lum_Lsun,a_AU
-Mercury,Solar System,Sun,5772,1.0,0.387
 Venus,Solar System,Sun,5772,1.0,0.723
 Earth,Solar System,Sun,5772,1.0,1.0
 Mars,Solar System,Sun,5772,1.0,1.524

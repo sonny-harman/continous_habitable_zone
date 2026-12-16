@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """CLI:  python hz_diagram.py -o hz.png [--no-labels] [--lines] [--dark] [--bands conservative optimistic]
-        [--groups "Solar System" Exoplanet] [--xmin 150 --xmax 12000 (W/m^2)] [--no-invert] [--linear]"""
+        [--groups "Solar System" Exoplanet] [--xmin 0.1 --xmax 2.5 (S/S_earth)] [--no-invert] [--linear]"""
 import argparse
 import matplotlib
 matplotlib.use("Agg")
@@ -17,14 +17,29 @@ ap.add_argument("--no-labels", action="store_true")
 ap.add_argument("--lines", action="store_true", help="draw each limit as a line")
 ap.add_argument("--linear", action="store_true")
 ap.add_argument("--dark", action="store_true")
-ap.add_argument("--xmin", type=float, default=150.0)
-ap.add_argument("--xmax", type=float, default=12000.0)
+ap.add_argument("--xmin", type=float, default=0.1)
+ap.add_argument("--xmax", type=float, default=2.5)
 ap.add_argument("--no-invert", action="store_true", help="high flux on the right")
+ap.add_argument("--archive", action="store_true",
+                help="query the NASA Exoplanet Archive and plot planets with R < --rmax and "
+                     "--smin <= S <= --smax (W/m^2)")
+ap.add_argument("--rmax", type=float, default=1.6, help="max radius, Earth radii")
+ap.add_argument("--smin", type=float, default=200.0, help="min instellation, W/m^2")
+ap.add_argument("--smax", type=float, default=2000.0, help="max instellation, W/m^2")
+ap.add_argument("--archive-csv", default="examples/archive_planets.csv", help="where to save/read the result")
+ap.add_argument("--offline", action="store_true", help="use --archive-csv instead of querying")
+ap.add_argument("--legend", action="store_true")
 ap.add_argument("--dpi", type=int, default=200)
 a = ap.parse_args()
 
+planets = load_planets(names=a.planets, groups=a.groups)
+if a.archive:
+    from hzplot.archive import query_planets
+    found = query_planets(a.rmax, a.smin, a.smax, cache=a.archive_csv, refresh=not a.offline)
+    print(f"{len(found)} archive planets (R<{a.rmax} Re, {a.smin:g}-{a.smax:g} W/m^2); data in {a.archive_csv}")
+    planets += found
 cfg = PlotConfig(bands=[{"optimistic": OPTIMISTIC, "conservative": CONSERVATIVE}[b] for b in a.bands],
-                 planets=load_planets(names=a.planets, groups=a.groups),
+                 planets=planets, show_legend=a.legend,
                  show_labels=not a.no_labels, show_limit_lines=a.lines,
                  log_x=not a.linear, flux_range=(a.xmin, a.xmax), invert_x=not a.no_invert, dark=a.dark)
 fig, _ = make_figure(cfg)
