@@ -33,7 +33,7 @@ def parse(csv_text, group="Archive"):
         try:
             out.append(Planet(r["pl_name"], group, r["hostname"], float(r["st_teff"]),
                               float("nan"), float(r["pl_orbsmax"] or "nan"),
-                              insol=float(r["pl_insol"])))
+                              insol=float(r["pl_insol"]), radius=float(r["pl_rade"])))
         except (ValueError, KeyError):
             continue            # skip rows with missing numbers
     return out

@@ -4,7 +4,7 @@ Plots stellar effective temperature vs. orbital distance with habitable-zone ban
 computed from literature limits, plus Solar System planets and exoplanets.
 
     pip install -r requirements.txt
-    python hz_diagram.py -o hz.png --lines --dark --label-archive
+    python hz_diagram.py -o hz.png --lines --dark --no-archive-labels
 
 Python use (this is what a web front-end would drive):
 
@@ -31,3 +31,6 @@ Python use (this is what a web front-end would drive):
     python hz_diagram.py --offline          # reuse the saved CSV (examples/archive_planets.csv)
 Queries `pscomppars` via TAP; instellation is the archive's `pl_insol` (Earth units).
 Needs network access to exoplanetarchive.ipac.caltech.edu.
+
+Marker diameter is proportional to planet radius (9 pt per Earth radius; `--pt-per-rearth`).
+Labels are placed automatically to avoid overlaps, with thin leader lines.

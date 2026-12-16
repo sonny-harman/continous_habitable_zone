@@ -1,5 +1,5 @@
-# name,group,host,teff_K,lum_Lsun,a_AU   -- Solar System planets only; exoplanets come from the archive query.
-name,group,host,teff_K,lum_Lsun,a_AU
-Venus,Solar System,Sun,5772,1.0,0.723
-Earth,Solar System,Sun,5772,1.0,1.0
-Mars,Solar System,Sun,5772,1.0,1.524
+# name,group,host,teff_K,lum_Lsun,a_AU,rade_Re   -- Solar System planets only; exoplanets come from the archive query.
+name,group,host,teff_K,lum_Lsun,a_AU,rade_Re
+Venus,Solar System,Sun,5772,1.0,0.723,0.949
+Earth,Solar System,Sun,5772,1.0,1.0,1.0
+Mars,Solar System,Sun,5772,1.0,1.524,0.532

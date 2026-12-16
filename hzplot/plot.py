@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.text import Text as _Text
 
 from .limits import LIMITS, hz_flux, S_EARTH
 from .planets import Planet, load_planets
@@ -31,19 +32,20 @@ class PlotConfig:
     log_x: bool = True
     show_labels: bool = True
     show_legend: bool = False
-    label_archive: bool = False            # label archive planets by name
+    label_archive: bool = True             # label archive planets by name
+    pt_per_rearth: float = 9.0             # marker diameter (pt) per Earth radius
     show_wm2_axis: bool = True             # secondary top axis in W/m^2
     show_limit_lines: bool = False
     secondary_axis: str = "spt"            # "spt" | "mass" | None
     title: str = ""
-    figsize: tuple = (9, 6.5)
+    figsize: tuple = (11, 8)
     dark: bool = False
 
 
 def _planet_style(group):
-    return {"Solar System": dict(marker="o", color="#1f77b4"),
-            "Exoplanet": dict(marker="D", color="#d62728"),
-            "Archive": dict(marker="D", color="#d62728", s=28)}.get(group, dict(marker="s", color="k"))
+    return {"Solar System": dict(color="#1f77b4"),
+            "Exoplanet": dict(color="#d62728"),
+            "Archive": dict(color="#d62728")}.get(group, dict(color="k"))
 
 
 def make_figure(cfg: PlotConfig | None = None, ax=None):
@@ -67,26 +69,13 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
                 ax.plot(hz_flux(lim, teff), teff, color=band.color, lw=0.8)
 
     planets = cfg.planets if cfg.planets is not None else load_planets()
-    seen = set()
     for p in planets:
         st = _planet_style(p.group)
-        ax.scatter(p.flux, p.teff, zorder=5, edgecolor="k", linewidth=0.5,
-                   label=None if p.group in seen else p.group, **{"s": 45, **st})
-        seen.add(p.group)
-    if cfg.show_labels:
-        if not cfg.label_archive:
-            planets = [p for p in planets if p.group != "Archive"]
-        # one label per host star (e.g. "TRAPPIST-1 e,f,g"); Solar System planets labelled singly
-        hosts = {}
-        for p in planets:
-            hosts.setdefault(p.host if p.group != "Solar System" else p.name, []).append(p)
-        for key, ps in hosts.items():
-            first = ps[0]
-            text = first.name
-            if len(ps) > 1:
-                text = f"{first.host} " + ",".join(q.name.removeprefix(first.host).strip() for q in ps)
-            ax.annotate(text, (max(q.flux for q in ps), first.teff), xytext=(6, 5), textcoords="offset points",
-                        fontsize=7, zorder=6)
+        # marker diameter (points) is proportional to planet radius: cfg.pt_per_rearth per Earth radius
+        d = cfg.pt_per_rearth * (p.radius if p.radius else 1.0)
+        ax.scatter(p.flux, p.teff, s=d**2, marker="o", color=st["color"], zorder=5,
+                   edgecolor="k", linewidth=0.5)
+    pending = [p for p in planets if cfg.show_labels and (p.group != "Archive" or cfg.label_archive)]
 
     ax.set_xscale("log" if cfg.log_x else "linear")
     ax.set_xlim(*cfg.flux_range[::-1] if cfg.invert_x else cfg.flux_range)
@@ -121,4 +110,54 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
                 cfg.teff_range[0] <= t["teff"][i] <= cfg.teff_range[1] and s[1] in "0258"]
         sec.set_yticks(t["teff"][keep]); sec.set_yticklabels([t["spt"][i] for i in keep])
         sec.set_ylabel("Spectral type (main sequence)")
+    _place_labels(fig, ax, planets, pending, cfg)
     return fig, ax
+
+
+def _place_labels(fig, ax, planets, to_label, cfg):
+    """Greedy label placement: for each planet try offsets at growing distance in 8 directions and
+    take the first that overlaps no earlier label, no marker, and stays inside the axes."""
+    import math
+    from matplotlib.transforms import Bbox
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer()
+    dpi_scale = fig.dpi / 72.0
+    pts = np.array([ax.transData.transform((p.flux, p.teff)) for p in planets])
+    rad = [cfg.pt_per_rearth * (p.radius or 1.0) / 2 * dpi_scale for p in planets]
+    marker_boxes = [Bbox.from_extents(x - r, y - r, x + r, y + r) for (x, y), r in zip(pts, rad)]
+    axbox = ax.get_window_extent(rend)
+    placed = []
+    angles = [0, 180, 90, 270, 45, 135, 315, 225] + [a for a in range(15, 360, 15) if a % 45]
+    # most crowded planets first, so they get the best spots
+    crowd = {id(p): sum(np.hypot(*(np.array(ax.transData.transform((p.flux, p.teff))) - q)) < 60 * dpi_scale
+                        for q in pts) for p in to_label}
+    for p in sorted(to_label, key=lambda q: -crowd[id(q)]):
+        x, y = ax.transData.transform((p.flux, p.teff))
+        r0 = cfg.pt_per_rearth * (p.radius or 1.0) / 2
+        t = ax.annotate(p.name, (p.flux, p.teff), fontsize=7, zorder=6, ha="center", va="center",
+                        textcoords="offset points", xytext=(0, 0),
+                        arrowprops=dict(arrowstyle="-", lw=0.4, color="0.35", shrinkA=0, shrinkB=r0))
+        ext = _Text.get_window_extent(t, rend)       # size only (position-independent)
+        w, h = ext.width * 1.04, ext.height * 1.12
+        best = None
+        for dist in [r0 + d for d in (6, 16, 28, 42, 60, 80, 105, 135, 170)]:
+            for ang in angles:
+                dx, dy = dist * math.cos(math.radians(ang)), dist * math.sin(math.radians(ang))
+                # shift so the text edge (not its centre) sits at the chosen distance
+                cx = (w / 2) * math.cos(math.radians(ang))
+                cy = (h / 2) * math.sin(math.radians(ang))
+                off = (dx + cx / dpi_scale, dy + cy / dpi_scale)
+                ctr = (x + off[0] * dpi_scale, y + off[1] * dpi_scale)
+                bb = Bbox.from_extents(ctr[0] - w / 2, ctr[1] - h / 2, ctr[0] + w / 2, ctr[1] + h / 2)
+                t.xyann = off
+                cost = sum(bb.overlaps(o) for o in placed + marker_boxes)
+                if not (axbox.x0 <= bb.x0 and bb.x1 <= axbox.x1 and axbox.y0 <= bb.y0 and bb.y1 <= axbox.y1):
+                    cost += 5
+                if best is None or cost < best[0]:
+                    best = (cost, t.xyann, bb)
+                if cost == 0:
+                    break
+            if best[0] == 0:
+                break
+        t.xyann = best[1]
+        placed.append(best[2])
