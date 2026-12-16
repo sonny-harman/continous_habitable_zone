@@ -17,6 +17,7 @@ from dataclasses import dataclass
 import numpy as np
 
 T_SUN = 5780.0
+S_EARTH = 1366.0   # W/m^2, Earth's insolation: the S_eff = 1 reference / normalisation
 
 
 @dataclass(frozen=True)
@@ -67,3 +68,13 @@ LIMITS = {l.key: l for l in [
 def hz_distance(limit: Limit | FixedLimit, teff, lum):
     """Orbital distance (AU) of `limit` for a star with given Teff (K) and L (Lsun)."""
     return np.sqrt(np.asarray(lum, dtype=float) / limit.seff(teff))
+
+
+def hz_flux(limit: Limit | FixedLimit, teff):
+    """Instellation at `limit` in Earth units (S/S_earth). Independent of stellar L."""
+    return limit.seff(teff)
+
+
+def planet_flux(lum, a_au):
+    """Instellation in Earth units received at a_au (AU) from a star of lum (Lsun)."""
+    return np.asarray(lum, dtype=float) / np.asarray(a_au, dtype=float) ** 2
