@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """CLI:  python hz_diagram.py -o hz.png [--no-labels] [--lines] [--dark] [--bands conservative optimistic]
-        [--no-archive] [--no-archive-labels] [--offline] [--xmin 0.1 --xmax 2.5 (S/S_earth)] [--no-invert] [--linear]"""
+        [--no-archive] [--no-archive-labels] [--offline] [--xmin 0.13 --xmax 2.1 (S/S_earth)] [--no-invert] [--linear]"""
 import argparse
 import matplotlib
 matplotlib.use("Agg")
@@ -17,8 +17,8 @@ ap.add_argument("--no-labels", action="store_true")
 ap.add_argument("--lines", action="store_true", help="draw each limit as a line")
 ap.add_argument("--linear", action="store_true")
 ap.add_argument("--dark", action="store_true")
-ap.add_argument("--xmin", type=float, default=0.1)
-ap.add_argument("--xmax", type=float, default=2.5)
+ap.add_argument("--xmin", type=float, default=0.13)
+ap.add_argument("--xmax", type=float, default=2.1)
 ap.add_argument("--no-invert", action="store_true", help="high flux on the right")
 ap.add_argument("--no-archive", action="store_true", help="skip the Exoplanet Archive planets")
 ap.add_argument("--no-archive-labels", action="store_true", help="do not label archive planets")

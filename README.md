@@ -22,7 +22,8 @@ Python use (this is what a web front-end would drive):
 ## Caveats – verify before publishing
 - Kopparapu coefficients and the main-sequence CSV were entered from memory, not downloaded. The Sun check
   reproduces the paper's 0.75/0.97/0.99/1.70/1.77 AU, but check the CSV against Mamajek's table.
-- Bands are drawn only for 2600–7200 K (validity of the fits); TRAPPIST-1 (2566 K) lies just below.
+- Kopparapu's fits are valid for 2600–7200 K. Bands are drawn down to 2500 K (`hz_teff_range`) so they
+  cover TRAPPIST-1 (2566 K); the 2500–2600 K stretch is a small extrapolation of the polynomials.
 - I couldn't view the reference image, so the axes (Teff vs. log instellation) are my interpretation.
 
 ## Exoplanet Archive query

@@ -26,12 +26,16 @@ OPTIMISTIC = Band("recent_venus", "early_mars", "Optimistic HZ", "#8ec3ee", 0.55
 class PlotConfig:
     bands: list = field(default_factory=lambda: [OPTIMISTIC, CONSERVATIVE])
     planets: list | None = None            # None -> load_planets() defaults
-    teff_range: tuple = (2400.0, 7200.0)
-    flux_range: tuple = (0.1, 2.5)         # S/S_earth (Earth = 1366 W/m^2)
+    teff_range: tuple = (2450.0, 6300.0)
+    hz_teff_range: tuple = (2500.0, 7200.0)  # where bands are drawn; fits are valid for 2600-7200 K,
+                                             # lower values are a mild extrapolation (TRAPPIST-1 is 2566 K)
+    flux_range: tuple = (0.13, 2.1)         # S/S_earth (Earth = 1366 W/m^2)
     invert_x: bool = True                  # high flux on the left (distance grows to the right)
     log_x: bool = True
     show_labels: bool = True
-    show_legend: bool = False
+    show_legend: bool = False              # band legend
+    show_size_legend: bool = True          # planet-radius key, upper right
+    size_legend_radii: tuple = (0.5, 1.0, 1.5)   # Earth radii
     label_archive: bool = True             # label archive planets by name
     pt_per_rearth: float = 9.0             # marker diameter (pt) per Earth radius
     show_wm2_axis: bool = True             # secondary top axis in W/m^2
@@ -56,8 +60,8 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
         fig, ax = plt.subplots(figsize=cfg.figsize, constrained_layout=True)
     else:
         fig = ax.figure
-    # draw HZ bands only where the polynomial fits are valid (2600-7200 K)
-    teff = np.linspace(max(cfg.teff_range[0], 2600.0), min(cfg.teff_range[1], 7200.0), 400)
+    teff = np.linspace(max(cfg.teff_range[0], cfg.hz_teff_range[0]),
+                       min(cfg.teff_range[1], cfg.hz_teff_range[1]), 400)
 
     for band in cfg.bands:
         lo, hi = LIMITS[band.inner], LIMITS[band.outer]
@@ -93,6 +97,14 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
     if cfg.show_legend:
         ax.legend(loc="upper left" if cfg.invert_x else "upper right", fontsize=8, framealpha=0.9)
 
+    if cfg.show_size_legend:
+        from matplotlib.lines import Line2D
+        handles = [Line2D([], [], ls="", marker="o", color="0.55", markeredgecolor="k", markeredgewidth=0.5,
+                          markersize=cfg.pt_per_rearth * r, label=f"{r:g} R$_\\oplus$")
+                   for r in cfg.size_legend_radii]
+        leg = ax.legend(handles=handles, title="Planet radius", loc="upper right", fontsize=8,
+                        title_fontsize=8, labelspacing=1.2, borderpad=1.0, framealpha=0.95)
+        ax.add_artist(leg)
     if cfg.show_wm2_axis:
         top = ax.secondary_xaxis("top", functions=(lambda x: x * S_EARTH, lambda x: x / S_EARTH))
         top.set_xlabel("Instellation (W/m$^2$)")
