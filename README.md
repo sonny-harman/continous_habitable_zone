@@ -1,0 +1,26 @@
+# Habitable-zone diagram
+
+Plots stellar effective temperature vs. orbital distance with habitable-zone bands
+computed from literature limits, plus Solar System planets and exoplanets.
+
+    pip install -r requirements.txt
+    python hz_diagram.py -o hz.png --lines --dark --groups Exoplanet --planets "Proxima b" "TOI-700 d"
+
+Python use (this is what a web front-end would drive):
+
+    from hzplot import PlotConfig, Band, make_figure
+    cfg = PlotConfig(bands=[Band("moist_greenhouse", "maximum_greenhouse", "Moist HZ")], log_x=False)
+    fig, ax = make_figure(cfg)
+
+## Layout
+- `hzplot/limits.py` – registry of limits (Kopparapu et al. 2013 so far). Add a `Limit`/`FixedLimit` to add a paper.
+- `hzplot/stars.py` + `data/main_sequence.csv` – Teff → L, M (main sequence).
+- `hzplot/planets.py` + `data/planets.csv` – planet list.
+- `hzplot/plot.py` – `PlotConfig` (every UI knob: bands, planets, ranges, labels, theme) and `make_figure`.
+
+## Caveats – verify before publishing
+- Kopparapu coefficients and the two CSVs were entered from memory, not downloaded. The Sun check
+  reproduces the paper's 0.75/0.97/0.99/1.70/1.77 AU, but check the CSVs against Mamajek's table and
+  the NASA Exoplanet Archive.
+- Bands are drawn only for 2600–7200 K (validity of the fits); TRAPPIST-1 (2566 K) lies just below.
+- I couldn't view the reference image, so the axes (Teff vs. log distance) are my interpretation.
