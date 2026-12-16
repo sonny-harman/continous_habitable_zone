@@ -26,10 +26,10 @@ OPTIMISTIC = Band("recent_venus", "early_mars", "Optimistic HZ", "#8ec3ee", 0.55
 class PlotConfig:
     bands: list = field(default_factory=lambda: [OPTIMISTIC, CONSERVATIVE])
     planets: list | None = None            # None -> load_planets() defaults
-    teff_range: tuple = (2450.0, 6300.0)
+    teff_range: tuple = (2500.0, 6300.0)
     hz_teff_range: tuple = (2500.0, 7200.0)  # where bands are drawn; fits are valid for 2600-7200 K,
                                              # lower values are a mild extrapolation (TRAPPIST-1 is 2566 K)
-    flux_range: tuple = (0.13, 2.1)         # S/S_earth (Earth = 1366 W/m^2)
+    flux_range: tuple = (0.19, 2.1)         # S/S_earth (Earth = 1366 W/m^2)
     invert_x: bool = True                  # high flux on the left (distance grows to the right)
     log_x: bool = True
     show_labels: bool = True
