@@ -31,6 +31,7 @@ class PlotConfig:
     log_x: bool = True
     show_labels: bool = True
     show_legend: bool = False
+    label_archive: bool = False            # label archive planets by name
     show_wm2_axis: bool = True             # secondary top axis in W/m^2
     show_limit_lines: bool = False
     secondary_axis: str = "spt"            # "spt" | "mass" | None
@@ -42,7 +43,7 @@ class PlotConfig:
 def _planet_style(group):
     return {"Solar System": dict(marker="o", color="#1f77b4"),
             "Exoplanet": dict(marker="D", color="#d62728"),
-            "Archive": dict(marker="o", color="#ff7f0e", s=18)}.get(group, dict(marker="s", color="k"))
+            "Archive": dict(marker="D", color="#d62728", s=28)}.get(group, dict(marker="s", color="k"))
 
 
 def make_figure(cfg: PlotConfig | None = None, ax=None):
@@ -73,7 +74,8 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
                    label=None if p.group in seen else p.group, **{"s": 45, **st})
         seen.add(p.group)
     if cfg.show_labels:
-        planets = [p for p in planets if p.group != "Archive"]  # archive points are unlabelled
+        if not cfg.label_archive:
+            planets = [p for p in planets if p.group != "Archive"]
         # one label per host star (e.g. "TRAPPIST-1 e,f,g"); Solar System planets labelled singly
         hosts = {}
         for p in planets:

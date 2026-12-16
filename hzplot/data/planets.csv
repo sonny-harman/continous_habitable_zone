@@ -1,15 +1,5 @@
-# name,group,host,teff_K,lum_Lsun,a_AU   -- approximate; verify against the NASA Exoplanet Archive.
+# name,group,host,teff_K,lum_Lsun,a_AU   -- Solar System planets only; exoplanets come from the archive query.
 name,group,host,teff_K,lum_Lsun,a_AU
 Venus,Solar System,Sun,5772,1.0,0.723
 Earth,Solar System,Sun,5772,1.0,1.0
 Mars,Solar System,Sun,5772,1.0,1.524
-Teegarden's Star b,Exoplanet,Teegarden's Star,2904,0.00073,0.0259
-TRAPPIST-1 e,Exoplanet,TRAPPIST-1,2566,0.000553,0.02925
-TRAPPIST-1 f,Exoplanet,TRAPPIST-1,2566,0.000553,0.03849
-TRAPPIST-1 g,Exoplanet,TRAPPIST-1,2566,0.000553,0.04683
-Proxima b,Exoplanet,Proxima Cen,3050,0.00155,0.0485
-LHS 1140 b,Exoplanet,LHS 1140,3216,0.0038,0.0936
-TOI-700 d,Exoplanet,TOI-700,3480,0.0233,0.163
-Kepler-186 f,Exoplanet,Kepler-186,3788,0.0412,0.432
-Kepler-442 b,Exoplanet,Kepler-442,4402,0.117,0.409
-Kepler-62 f,Exoplanet,Kepler-62,4925,0.21,0.718

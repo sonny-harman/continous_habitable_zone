@@ -4,7 +4,7 @@ Plots stellar effective temperature vs. orbital distance with habitable-zone ban
 computed from literature limits, plus Solar System planets and exoplanets.
 
     pip install -r requirements.txt
-    python hz_diagram.py -o hz.png --lines --dark --groups Exoplanet --planets "Proxima b" "TOI-700 d"
+    python hz_diagram.py -o hz.png --lines --dark --label-archive
 
 Python use (this is what a web front-end would drive):
 
@@ -15,19 +15,19 @@ Python use (this is what a web front-end would drive):
 ## Layout
 - `hzplot/limits.py` – registry of limits (Kopparapu et al. 2013 so far). Add a `Limit`/`FixedLimit` to add a paper.
 - `hzplot/stars.py` + `data/main_sequence.csv` – Teff → L, M (main sequence).
-- `hzplot/planets.py` + `data/planets.csv` – planet list.
+- `hzplot/planets.py` + `data/planets.csv` – Solar System planets.
+- `hzplot/archive.py` – NASA Exoplanet Archive query (exoplanets).
 - `hzplot/plot.py` – `PlotConfig` (every UI knob: bands, planets, ranges, labels, theme) and `make_figure`.
 
 ## Caveats – verify before publishing
-- Kopparapu coefficients and the two CSVs were entered from memory, not downloaded. The Sun check
-  reproduces the paper's 0.75/0.97/0.99/1.70/1.77 AU, but check the CSVs against Mamajek's table and
-  the NASA Exoplanet Archive.
+- Kopparapu coefficients and the main-sequence CSV were entered from memory, not downloaded. The Sun check
+  reproduces the paper's 0.75/0.97/0.99/1.70/1.77 AU, but check the CSV against Mamajek's table.
 - Bands are drawn only for 2600–7200 K (validity of the fits); TRAPPIST-1 (2566 K) lies just below.
 - I couldn't view the reference image, so the axes (Teff vs. log instellation) are my interpretation.
 
 ## Exoplanet Archive query
-    python hz_diagram.py --archive                    # R < 1.6 Re, 200-2000 W/m^2 (Earth = 1366 W/m^2)
-    python hz_diagram.py --archive --rmax 1.8 --smin 300 --smax 1500
-    python hz_diagram.py --archive --offline          # reuse the saved CSV (examples/archive_planets.csv)
+    python hz_diagram.py                              # default: R < 1.6 Re, 200-2000 W/m^2 (Earth = 1366 W/m^2)
+    python hz_diagram.py --rmax 1.8 --smin 300 --smax 1500
+    python hz_diagram.py --offline          # reuse the saved CSV (examples/archive_planets.csv)
 Queries `pscomppars` via TAP; instellation is the archive's `pl_insol` (Earth units).
 Needs network access to exoplanetarchive.ipac.caltech.edu.
