@@ -1,8 +1,8 @@
 """Habitable-zone diagram toolkit: literature limits + stars + planets -> plot."""
-from .limits import LIMITS, Limit, hz_distance
+from .limits import LIMITS, Limit, hz_distance, hz_flux, planet_flux
 from .stars import star_from_teff, main_sequence
 from .planets import load_planets
 from .plot import PlotConfig, Band, make_figure
 
-__all__ = ["LIMITS", "Limit", "hz_distance", "star_from_teff", "main_sequence",
+__all__ = ["LIMITS", "Limit", "hz_distance", "hz_flux", "planet_flux", "star_from_teff", "main_sequence",
            "load_planets", "PlotConfig", "Band", "make_figure"]

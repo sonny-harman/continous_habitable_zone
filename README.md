@@ -23,4 +23,4 @@ Python use (this is what a web front-end would drive):
   reproduces the paper's 0.75/0.97/0.99/1.70/1.77 AU, but check the CSVs against Mamajek's table and
   the NASA Exoplanet Archive.
 - Bands are drawn only for 2600–7200 K (validity of the fits); TRAPPIST-1 (2566 K) lies just below.
-- I couldn't view the reference image, so the axes (Teff vs. log distance) are my interpretation.
+- I couldn't view the reference image, so the axes (Teff vs. log instellation) are my interpretation.
