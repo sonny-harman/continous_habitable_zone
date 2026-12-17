@@ -64,3 +64,12 @@ empirical limits) are Kopparapu-style quartics valid for 2600–10 000 K. Note R
 fit falls progressively below Kopparapu's at the cool end (−30 % at 2600 K): this is in the published table.
 Kopparapu 2014 supersedes the 2013 fits (corrected H2O absorption); its runaway-greenhouse limit depends on
 planet mass (0.1, 1, 5 M_earth). `pytest tests` checks every limit against the solar-case value in its paper.
+Zsom et al. 2013 (dry planets) gives inner-edge power laws d = d0·L^s for hot desert worlds: surface albedo 0.2
+(d0 = 0.59 AU, s = 0.495) and 0.8 (d0 = 0.38 AU, s = 0.474), 1 % relative humidity. The paper is in luminosity, so Teff
+is mapped to L through `main_sequence.csv` (approximate; the albedo-0.8 curve has a small kink near 3000 K from that
+table). The edges sit at ~2.9 and ~6.9 S⊕, beyond the default x-range: use `--xmax 9`. Presets `zsom-dry-0p2`,
+`zsom-dry-0p8` (outer edge: Kopparapu 2013 maximum greenhouse).
+Leconte et al. 2013 (3-D) reports one number, a runaway threshold of ~375 W/m² of mean (S/4) flux for Earth, i.e.
+S = 1.098 S⊕, with no Teff dependence, so `leconte13_runaway_sun` is flat (preset `leconte-3d`); `r18_leconte_inner`
+is a Teff-dependent version. Not yet included: Wolf & Toon 2014 (3-D) and Kasting et al. 1993, which are not on arXiv
+and need the paper or its tables.
