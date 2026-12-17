@@ -1530,7 +1530,8 @@
     "seff": 1.1559,
     "tol": 0.0005,
     "note": "1.155 x 1367 / 1366"
-   }
+   },
+   "marker_label": "Wolf & Toon 2014: hottest stable run (3-D)"
   },
   {
    "key": "wt15_human_310K_3d",
@@ -1550,7 +1551,8 @@
     "seff": 1.1211,
     "tol": 0.0005,
     "note": "1531.43 / 1366"
-   }
+   },
+   "marker_label": "Wolf & Toon 2015: 310 K limit (3-D)"
   },
   {
    "key": "wt15_water_loss_3d",
@@ -1570,7 +1572,8 @@
     "seff": 1.1859,
     "tol": 0.0005,
     "note": "1619.91 / 1366"
-   }
+   },
+   "marker_label": "Wolf & Toon 2015: water loss (3-D)"
   }
  ]
 }

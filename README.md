@@ -78,9 +78,10 @@ says the temperature dependence is the quadratic through those three points; tha
 three, 3700–7200 K, normalised to 1360 W/m² and rescaled). Presets: `kasting93` (water loss to maximum greenhouse),
 `kasting93-runaway`, `kasting93-optimistic` (recent Venus to early Mars). The solar column reproduces the 0.75, 0.84, 0.95,
 1.37, 1.67 and 1.77 AU of the paper.
-Wolf & Toon (3-D, Sun only, no Teff dependence, so drawn flat): `wt15_water_loss_3d` (+19 % of 1361.27 W/m², 0.92 AU),
-`wt15_human_310K_3d` (+12.5 %, global-mean surface temperature above 310 K, 0.94 AU; Wolf & Toon 2015) and
-`wt14_hottest_stable_3d` (+15.5 % of 1367 W/m², the hottest climate their 2014 GCM held stable; a lower bound on the
-inner edge, not a threshold). Presets `wolf-toon-water-loss`, `wolf-toon-310K`, `wolf-toon-2014`, each with
-Kopparapu 2013's maximum greenhouse as outer edge. The Wolf & Toon 2013 Archean paper has no habitable-zone limits and
-is not used.
+Wolf & Toon (3-D, Sun only) give single numbers with no Teff dependence, so they are drawn as **markers** on the Sun's row
+(5780 K), not bands: `python hz_diagram.py --markers wolf-toon`. They are `wt15_water_loss_3d` (+19 % of 1361.27 W/m²,
+0.92 AU), `wt15_human_310K_3d` (+12.5 %, global-mean surface temperature above 310 K, 0.94 AU; Wolf & Toon 2015) and
+`wt14_hottest_stable_3d` (+15.5 % of 1367 W/m², the hottest climate their 2014 GCM held stable: a lower bound on the
+inner edge, not a threshold). `--markers` also takes any limit key (e.g. `--markers leconte13_runaway_sun`), and
+`PlotConfig.markers` / `marker_teff` do the same in code. The Wolf & Toon 2013 Archean paper has no habitable-zone limits
+and is not used.

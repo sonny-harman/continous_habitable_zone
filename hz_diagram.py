@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 from hzplot import PlotConfig, make_figure, load_planets
 from hzplot import LIMITS
-from hzplot.plot import PRESETS, parse_bands
+from hzplot.plot import PRESETS, MARKER_SETS, parse_bands, parse_markers
 
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("-o", "--out", default="hz_diagram.png")
@@ -16,6 +16,8 @@ ap.add_argument("--bands", nargs="+", default=["optimistic", "conservative"], me
 ap.add_argument("--list-limits", action="store_true", help="print available limit keys and exit")
 ap.add_argument("--groups", nargs="+", default=None)
 ap.add_argument("--planets", nargs="+", default=None, help="planet names to include")
+ap.add_argument("--markers", nargs="+", default=[], metavar="M",
+                help="single-value limits drawn as ticks on the Sun's row: a set (%s) and/or limit keys" % ", ".join(MARKER_SETS))
 ap.add_argument("--no-labels", action="store_true")
 ap.add_argument("--lines", action="store_true", help="draw each limit as a line")
 ap.add_argument("--linear", action="store_true")
@@ -50,7 +52,7 @@ if not a.no_archive:
 planets = [p for p in planets if p.name not in a.exclude]
 cfg = PlotConfig(bands=parse_bands(a.bands),
                  planets=planets, show_legend=a.legend, show_stars=not a.no_stars, label_archive=not a.no_archive_labels, pt_per_rearth=a.pt_per_rearth,
-                 show_labels=not a.no_labels, show_limit_lines=a.lines,
+                 show_labels=not a.no_labels, show_limit_lines=a.lines, markers=parse_markers(a.markers),
                  log_x=not a.linear, flux_range=(a.xmin, a.xmax), invert_x=not a.no_invert, dark=not a.light)
 fig, _ = make_figure(cfg)
 fig.savefig(a.out, dpi=a.dpi)

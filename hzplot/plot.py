@@ -76,12 +76,6 @@ for _k, _lab, _in, _out in (
         ("kasting93-runaway", "Runaway-greenhouse HZ (Kasting+93: runaway - maximum greenhouse)", "runaway_greenhouse", "maximum_greenhouse"),
         ("kasting93-optimistic", "Optimistic HZ (Kasting+93: recent Venus - early Mars)", "recent_venus", "early_mars")):
     PRESETS[_k] = Band("kasting93_" + _in, "kasting93_" + _out, _lab, **_BLUE)
-PRESETS["wolf-toon-water-loss"] = Band("wt15_water_loss_3d", "k13_maximum_greenhouse",
-                                       "3-D water-loss inner edge (Wolf & Toon 2015, Sun only; Kopparapu+13 outer)", **_BLUE)
-PRESETS["wolf-toon-310K"] = Band("wt15_human_310K_3d", "k13_maximum_greenhouse",
-                                 "3-D 310 K inner edge (Wolf & Toon 2015, Sun only; Kopparapu+13 outer)", **_BLUE)
-PRESETS["wolf-toon-2014"] = Band("wt14_hottest_stable_3d", "k13_maximum_greenhouse",
-                                 "3-D hottest stable climate (Wolf & Toon 2014, Sun only; Kopparapu+13 outer)", **_BLUE)
 _CYCLE = ["#2ec4b6", "#c77dff", "#ffb703", "#ff7096", "#9bde5a", "#ff8c42"]     # colours for custom/compared bands
 
 
@@ -140,10 +134,26 @@ class PlotConfig:
     pt_per_rearth: float = 9.0             # marker diameter (pt) per Earth radius
     show_wm2_axis: bool = True             # secondary top axis in W/m^2
     show_limit_lines: bool = False
+    markers: list = field(default_factory=list)   # limit keys drawn as single-value markers on the Sun's row
+    marker_teff: float = 5780.0            # Teff of the row the markers sit on (the Sun)
     secondary_axis: str = "spt"            # "spt" | "mass" | None
     title: str = ""
     figsize: tuple = (11, 8)
     dark: bool = True                      # dark background, white text
+
+
+MARKER_SETS = {"wolf-toon": ["wt15_human_310K_3d", "wt14_hottest_stable_3d", "wt15_water_loss_3d"]}
+
+
+def parse_markers(items):
+    """Marker names -> limit keys: accepts a MARKER_SETS name or any key in LIMITS."""
+    keys = []
+    for it in items or []:
+        for k in MARKER_SETS.get(it, [it]):
+            if k not in LIMITS:
+                raise SystemExit(f"unknown marker/limit {k!r}; sets: {', '.join(MARKER_SETS)}; limits: --list-limits")
+            keys.append(k)
+    return keys
 
 
 BG = "#0a0a12"      # dark-theme background (also the example-star panel)
@@ -211,6 +221,21 @@ def _make_figure(cfg, ax=None):
         d = cfg.pt_per_rearth * (p.radius if p.radius else 1.0)
         ax.scatter(p.flux, p.teff, s=d**2, marker="o", color=st["color"], zorder=5,
                    edgecolor=BG if cfg.dark else "k", linewidth=0.6)
+    # single-value markers (e.g. Wolf & Toon 3-D thresholds, which are Sun-only numbers): a tick on the Sun's row,
+    # labelled by horizontal text stacked beside it on leader lines that fan out without crossing
+    mk_col = "#ffd166" if cfg.dark else "#8a5a00"
+    mk = sorted(((float(hz_flux(LIMITS[k], cfg.marker_teff)), LIMITS[k]) for k in cfg.markers),
+                key=lambda m: -m[0] if cfg.invert_x else m[0])         # leftmost tick first
+    for n, (x, lim) in enumerate(mk):
+        ax.plot([x, x], [cfg.marker_teff - 110, cfg.marker_teff + 110], color=mk_col, lw=2.0, solid_capstyle="butt", zorder=6)
+        if cfg.show_labels:
+            xs = [m[0] for m in mk]
+            xt = max(xs) * 1.04 if cfg.invert_x else min(xs) / 1.04    # text ends just outside the outermost tick
+            t = ax.annotate(lim.marker_label or lim.label, xy=(x, cfg.marker_teff - 120), xytext=(xt, cfg.marker_teff - 330 - 210 * n),
+                            ha="right" if cfg.invert_x else "left", va="center", fontsize=7.5, color=mk_col, zorder=7,
+                            arrowprops=dict(arrowstyle="-", color=mk_col, lw=0.7, shrinkA=2, shrinkB=0))
+            if cfg.dark:
+                t.set_path_effects([pe.withStroke(linewidth=2, foreground=BG)])
     pending = [p for p in planets if cfg.show_labels and (p.group != "Archive" or cfg.label_archive)]
 
     ax.set_xscale("log" if cfg.log_x else "linear")
