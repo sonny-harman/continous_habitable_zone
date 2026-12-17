@@ -4,6 +4,8 @@ To add a paper's limits, add entries to limits.json -- no code changes needed. K
   polynomial : S_eff = s0 + a*T + b*T^2 + c*T^3 + d*T^4, T = Teff - 5780 K   (Kopparapu-style)
   table      : S_eff given at (teff, s) points, interpolated (PCHIP) between them
   fixed      : one S_eff for every star
+A paper's S_eff may be normalised to a different solar constant (`norm_wm2`, e.g. 1360 W/m^2 for
+Yang et al. 2014); it is rescaled to S_EARTH on use.
 S_eff is in units of Earth's insolation (1366 W/m^2). Each entry has a validity `teff_range`, a
 `group` (for drop-downs), a citation/DOI, and optionally a `check` (the distance in AU the paper
 quotes for the Sun) that tests/test_limits.py verifies.
@@ -36,8 +38,14 @@ class Limit:
     s: float = 1.0                        # for kind == "fixed"
     mass_earth: float | None = None       # planet mass the limit was computed for, if specified
     check: dict | None = None
+    note: str = ""
+    norm_wm2: float = 1366.0              # flux unit the paper's S_eff is expressed in (W/m^2)
 
     def seff(self, teff):
+        """S_eff in units of Earth's insolation (S_EARTH), whatever unit the paper used."""
+        return self._seff_paper(teff) * (self.norm_wm2 / S_EARTH)
+
+    def _seff_paper(self, teff):
         teff = np.asarray(teff, dtype=float)
         if self.kind == "polynomial":
             t = teff - T_SUN

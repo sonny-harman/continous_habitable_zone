@@ -36,3 +36,20 @@ def test_runaway_ordering_with_mass():
     t = np.linspace(2600, 7200, 60)
     s = [LIMITS[f"k14_runaway_greenhouse_{m}Me"].seff(t) for m in ("0p1", "1", "5")]
     assert (s[0] < s[1]).all() and (s[1] < s[2]).all()
+
+
+@pytest.mark.parametrize("key,fname", [("k16_sync_rotator_lowmet", "Kopparapu2016_lowmet.dat"),
+                                       ("k16_sync_rotator_highmet", "Kopparapu2016_highmet.dat")])
+def test_kopparapu2016_matches_raw_table(key, fname):
+    """The JSON entry must reproduce the original data file exactly."""
+    import numpy as np
+    from pathlib import Path
+    raw = np.loadtxt(Path(__file__).parents[1] / "hzplot" / "data" / "raw" / fname)
+    assert LIMITS[key].seff(raw[:, 0]) == pytest.approx(raw[:, 1], rel=1e-9)
+
+
+def test_yang_rapid_inside_slow():
+    """Slow rotators tolerate more flux than rapid ones (inner edge at higher S)."""
+    import numpy as np
+    t = np.linspace(3400, 6800, 50)
+    assert (LIMITS["yang14_slow_rotator"].seff(t) > LIMITS["yang14_rapid_rotator"].seff(t)).all()

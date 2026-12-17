@@ -24,7 +24,7 @@ Python use (this is what a web front-end would drive):
 - The Kopparapu 2013 and 2014 coefficients were checked against Table 3 of arXiv:1301.6674 and Table 1 of
   arXiv:1404.5292 (the 2014 table gives 3–4 significant figures; the paper also offers an ASCII file with more).
   The main-sequence CSV (L, mass, radius) was typed from memory: check it against Mamajek's table.
-- Kopparapu's fits are valid for 2600–7200 K. Bands are drawn down to 2500 K (`hz_teff_range`) so they
+- Kopparapu's fits are valid for 2600–7200 K. Bands are drawn down to 2500 K (`extrapolate_K`, 100 K) so they
   cover TRAPPIST-1 (2566 K); the 2500–2600 K stretch is a small extrapolation of the polynomials.
 - I couldn't view the reference image, so the axes (Teff vs. log instellation) are my interpretation.
 
@@ -47,7 +47,14 @@ Star colours are the blackbody colour seen by the eye (Planck spectrum × CIE 19
     python hz_diagram.py --bands optimistic conservative            # default (Kopparapu 2013)
     python hz_diagram.py --bands optimistic-2014 conservative-2014  # Kopparapu 2014 (1 Earth mass)
     python hz_diagram.py --bands k14_runaway_greenhouse_0p1Me:k14_maximum_greenhouse:"0.1 M_earth"
-Presets: conservative, optimistic, moist, conservative-2014, optimistic-2014. A custom band is
+Presets: conservative, optimistic, moist, conservative-2014, optimistic-2014, yang-rapid, yang-slow,
+k16-lowmet, k16-highmet. A custom band is
 `inner_key:outer_key[:label]` with any two keys from `--list-limits` (inner = the higher-flux edge).
+The 3-D inner edges (Yang 2014, Kopparapu 2016) give no outer edge, so the presets pair them with
+Kopparapu 2013's maximum-greenhouse limit, as those papers do. Yang 2014 is a quadratic fit normalised to
+1360 W/m² (rescaled to 1366 here), drawn over 3400–6800 K (the stellar types it simulated; the paper states
+no range). Kopparapu 2016 is the tabulated inner edge for synchronously rotating planets for
+[Fe/H] = −0.5 and +0.3 stars, 3200–4500 K (raw files in `hzplot/data/raw/`). Fits are drawn up to 100 K past
+their validity range, tables not at all.
 Kopparapu 2014 supersedes the 2013 fits (corrected H2O absorption); its runaway-greenhouse limit depends on
 planet mass (0.1, 1, 5 M_earth). `pytest tests` checks every limit against the solar-case value in its paper.

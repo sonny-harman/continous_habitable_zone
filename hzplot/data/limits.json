@@ -287,6 +287,204 @@
     "tol": 0.002,
     "note": "solar distance implied by the paper's S_eff_sun (the paper does not quote distances)"
    }
+  },
+  {
+   "key": "yang14_rapid_rotator",
+   "label": "Inner edge, rapid rotator (3-D)",
+   "group": "Yang et al. 2014",
+   "citation": "Yang et al. 2014, ApJL 787, L2 (Eqs. 1-2)",
+   "doi": "10.1088/2041-8205/787/1/L2",
+   "kind": "polynomial",
+   "norm_wm2": 1360.0,
+   "teff_range": [
+    3400,
+    6800
+   ],
+   "coeffs": {
+    "s0": 1.2138,
+    "a": 9.8344e-05,
+    "b": 8.8e-09,
+    "c": 0.0,
+    "d": 0.0
+   },
+   "note": "3-D CAM3 inner edge for rapidly rotating planets (1-day rotation). Quadratic in Teff-5780 K; S normalised to 1360 W/m^2. The paper gives no explicit validity range; 3400-6800 K spans the stellar types simulated (M 3400 K, K 4500 K, G 5780 K, F 6800 K).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 0.91,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's S at Teff=5780 K (the paper does not quote it)"
+   }
+  },
+  {
+   "key": "yang14_slow_rotator",
+   "label": "Inner edge, slow rotator (3-D)",
+   "group": "Yang et al. 2014",
+   "citation": "Yang et al. 2014, ApJL 787, L2 (Eqs. 1-2)",
+   "doi": "10.1088/2041-8205/787/1/L2",
+   "kind": "polynomial",
+   "norm_wm2": 1360.0,
+   "teff_range": [
+    3400,
+    6800
+   ],
+   "coeffs": {
+    "s0": 2.2296,
+    "a": 0.00028056,
+    "b": 1.1308e-08,
+    "c": 0.0,
+    "d": 0.0
+   },
+   "note": "3-D CAM3 inner edge for slowly rotating / tidally locked planets. Quadratic in Teff-5780 K; S normalised to 1360 W/m^2. The paper gives no explicit validity range; 3400-6800 K spans the stellar types simulated (M 3400 K, K 4500 K, G 5780 K, F 6800 K).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 0.671,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's S at Teff=5780 K (the paper does not quote it)"
+   }
+  },
+  {
+   "key": "k16_sync_rotator_lowmet",
+   "label": "Inner edge, synchronous rotator, [Fe/H] = -0.5 (3-D)",
+   "group": "Kopparapu et al. 2016",
+   "citation": "Kopparapu et al. 2016, ApJ 819, 84",
+   "doi": "10.3847/0004-637X/819/1/84",
+   "kind": "table",
+   "teff_range": [
+    3200.0,
+    4500.0
+   ],
+   "points": [
+    [
+     3200.0,
+     0.97785
+    ],
+    [
+     3300.0,
+     1.1921
+    ],
+    [
+     3400.0,
+     1.36
+    ],
+    [
+     3500.0,
+     1.4909
+    ],
+    [
+     3600.0,
+     1.593
+    ],
+    [
+     3700.0,
+     1.674
+    ],
+    [
+     3800.0,
+     1.7406
+    ],
+    [
+     3900.0,
+     1.7987
+    ],
+    [
+     4000.0,
+     1.8534
+    ],
+    [
+     4100.0,
+     1.9089
+    ],
+    [
+     4200.0,
+     1.9688
+    ],
+    [
+     4300.0,
+     2.0356
+    ],
+    [
+     4400.0,
+     2.1111
+    ],
+    [
+     4500.0,
+     2.1964
+    ]
+   ],
+   "note": "3-D GCM inner edge for synchronously rotating planets, [Fe/H]=-0.5 stars; flux in Earth units. Tabulated values supplied by the user from the authors' data (hzplot/data/raw/Kopparapu2016_lowmet.dat); consistent with Fig. 8a of the paper. Inner edge only: pair with an outer limit (e.g. k13_maximum_greenhouse)."
+  },
+  {
+   "key": "k16_sync_rotator_highmet",
+   "label": "Inner edge, synchronous rotator, [Fe/H] = +0.3 (3-D)",
+   "group": "Kopparapu et al. 2016",
+   "citation": "Kopparapu et al. 2016, ApJ 819, 84",
+   "doi": "10.3847/0004-637X/819/1/84",
+   "kind": "table",
+   "teff_range": [
+    3200.0,
+    4500.0
+   ],
+   "points": [
+    [
+     3200.0,
+     1.543
+    ],
+    [
+     3300.0,
+     1.5962
+    ],
+    [
+     3400.0,
+     1.6396
+    ],
+    [
+     3500.0,
+     1.6778
+    ],
+    [
+     3600.0,
+     1.7147
+    ],
+    [
+     3700.0,
+     1.7537
+    ],
+    [
+     3800.0,
+     1.7972
+    ],
+    [
+     3900.0,
+     1.8471
+    ],
+    [
+     4000.0,
+     1.9043
+    ],
+    [
+     4100.0,
+     1.9692
+    ],
+    [
+     4200.0,
+     2.0415
+    ],
+    [
+     4300.0,
+     2.12
+    ],
+    [
+     4400.0,
+     2.2028
+    ],
+    [
+     4500.0,
+     2.2873
+    ]
+   ],
+   "note": "3-D GCM inner edge for synchronously rotating planets, [Fe/H]=+0.3 stars; flux in Earth units. Tabulated values supplied by the user from the authors' data (hzplot/data/raw/Kopparapu2016_highmet.dat); consistent with Fig. 8a of the paper. Inner edge only: pair with an outer limit (e.g. k13_maximum_greenhouse)."
   }
  ]
 }

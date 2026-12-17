@@ -38,6 +38,16 @@ PRESETS = {
                               dark_color="#2f7be0", dark_alpha=0.85),
     "optimistic-2014": Band("k14_recent_venus", "k14_early_mars", "Optimistic HZ (Kopparapu+14)",
                             "#8ec3ee", 0.55, dark_color="#4fa8ff", dark_alpha=0.42),
+    "yang-rapid": Band("yang14_rapid_rotator", "k13_maximum_greenhouse", "Rapid rotator (Yang+14 inner, Kopparapu+13 outer)",
+                       "#1f5fa8", 0.65, dark_color="#2f7be0", dark_alpha=0.85),
+    "yang-slow": Band("yang14_slow_rotator", "k13_maximum_greenhouse", "Slow rotator (Yang+14 inner, Kopparapu+13 outer)",
+                      "#1f5fa8", 0.65, dark_color="#2f7be0", dark_alpha=0.85),
+    "k16-lowmet": Band("k16_sync_rotator_lowmet", "k13_maximum_greenhouse",
+                       "Synchronous rotator, [Fe/H] = -0.5 (Kopparapu+16 inner, +13 outer)",
+                       "#1f5fa8", 0.65, dark_color="#2f7be0", dark_alpha=0.85),
+    "k16-highmet": Band("k16_sync_rotator_highmet", "k13_maximum_greenhouse",
+                        "Synchronous rotator, [Fe/H] = +0.3 (Kopparapu+16 inner, +13 outer)",
+                        "#1f5fa8", 0.65, dark_color="#2f7be0", dark_alpha=0.85),
 }
 _CYCLE = ["#2ec4b6", "#c77dff", "#ffb703", "#ff7096"]     # colours for custom bands
 
@@ -69,8 +79,8 @@ class PlotConfig:
     bands: list = field(default_factory=lambda: [OPTIMISTIC, CONSERVATIVE])
     planets: list | None = None            # None -> load_planets() defaults
     teff_range: tuple = (2500.0, 6300.0)
-    hz_teff_range: tuple = (2500.0, 7200.0)  # where bands are drawn; fits are valid for 2600-7200 K,
-                                             # lower values are a mild extrapolation (TRAPPIST-1 is 2566 K)
+    extrapolate_K: float = 100.0           # bands may extend this far beyond each limit's validity range
+                                           # (lets Kopparapu's 2600 K edge reach TRAPPIST-1 at 2566 K)
     flux_range: tuple = (0.19, 2.1)         # S/S_earth (Earth = 1366 W/m^2)
     invert_x: bool = True                  # high flux on the left (distance grows to the right)
     log_x: bool = True
@@ -92,6 +102,11 @@ class PlotConfig:
 
 
 BG = "#0a0a12"      # dark-theme background (also the example-star panel)
+
+
+def _ext(lim, cfg):
+    """How far past its validity range a limit may be drawn: polynomials only (tables would just clamp)."""
+    return cfg.extrapolate_K if lim.kind == "polynomial" else 0.0
 
 
 def _planet_style(group, dark=True):
@@ -126,18 +141,23 @@ def _make_figure(cfg, ax=None):
             ax = fig.add_subplot(111)
     else:
         fig = ax.figure
-    teff = np.linspace(max(cfg.teff_range[0], cfg.hz_teff_range[0]),
-                       min(cfg.teff_range[1], cfg.hz_teff_range[1]), 400)
 
     for band in cfg.bands:
         lo, hi = LIMITS[band.inner], LIMITS[band.outer]
+        # draw only where both limits are valid (plus a small allowed extrapolation)
+        t0 = max(cfg.teff_range[0], *(l.teff_range[0] - _ext(l, cfg) for l in (lo, hi)))
+        t1 = min(cfg.teff_range[1], *(l.teff_range[1] + _ext(l, cfg) for l in (lo, hi)))
+        if t1 <= t0:
+            continue
+        teff = np.linspace(t0, t1, 400)
         ax.fill_betweenx(teff, hz_flux(lo, teff), hz_flux(hi, teff),
                          color=(band.dark_color or band.color) if cfg.dark else band.color,
                          alpha=(band.dark_alpha or band.alpha) if cfg.dark else band.alpha, lw=0,
                          label=f"{band.label} ({lo.label} – {hi.label})")
         if cfg.show_limit_lines:
             for lim in (lo, hi):
-                ax.plot(hz_flux(lim, teff), teff, color=band.dark_color or band.color if cfg.dark else band.color, lw=0.8)
+                tl = np.linspace(max(t0, lim.teff_range[0] - _ext(lim, cfg)), min(t1, lim.teff_range[1] + _ext(lim, cfg)), 400)
+                ax.plot(hz_flux(lim, tl), tl, color=band.dark_color or band.color if cfg.dark else band.color, lw=0.8)
 
     planets = cfg.planets if cfg.planets is not None else load_planets()
     for p in planets:
