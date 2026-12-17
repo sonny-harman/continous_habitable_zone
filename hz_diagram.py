@@ -29,6 +29,7 @@ ap.add_argument("--smax", type=float, default=2000.0, help="max instellation, W/
 ap.add_argument("--archive-csv", default="examples/archive_planets.csv", help="where to save/read the result")
 ap.add_argument("--offline", action="store_true", help="use --archive-csv instead of querying")
 ap.add_argument("--exclude", nargs="*", default=["GJ 3323 c"], help="planet names to drop")
+ap.add_argument("--no-stars", action="store_true", help="hide the example host stars")
 ap.add_argument("--legend", action="store_true")
 ap.add_argument("--dpi", type=int, default=200)
 a = ap.parse_args()
@@ -41,7 +42,7 @@ if not a.no_archive:
     planets += found
 planets = [p for p in planets if p.name not in a.exclude]
 cfg = PlotConfig(bands=[{"optimistic": OPTIMISTIC, "conservative": CONSERVATIVE}[b] for b in a.bands],
-                 planets=planets, show_legend=a.legend, label_archive=not a.no_archive_labels, pt_per_rearth=a.pt_per_rearth,
+                 planets=planets, show_legend=a.legend, show_stars=not a.no_stars, label_archive=not a.no_archive_labels, pt_per_rearth=a.pt_per_rearth,
                  show_labels=not a.no_labels, show_limit_lines=a.lines,
                  log_x=not a.linear, flux_range=(a.xmin, a.xmax), invert_x=not a.no_invert, dark=a.dark)
 fig, _ = make_figure(cfg)

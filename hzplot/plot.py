@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from matplotlib.text import Text as _Text
 
 from .limits import LIMITS, hz_flux, S_EARTH
+from .stars import main_sequence, radius_from_lum_teff, teff_to_rgb
 from .planets import Planet, load_planets
 
 
@@ -34,6 +35,9 @@ class PlotConfig:
     log_x: bool = True
     show_labels: bool = True
     show_legend: bool = False              # band legend
+    show_stars: bool = True                # example host stars drawn left of the y axis, to scale
+    star_spts: tuple = ("G2V", "K5V", "M0V", "M3V", "M5V", "M7V")
+    star_pt_per_rsun: float = 34.0         # circle diameter (pt) per solar radius
     show_size_legend: bool = True          # planet-radius key, upper right
     size_legend_radii: tuple = (0.5, 1.0, 1.5)   # Earth radii
     label_archive: bool = True             # label archive planets by name
@@ -57,7 +61,13 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
     if cfg.dark:
         plt.style.use("dark_background")
     if ax is None:
-        fig, ax = plt.subplots(figsize=cfg.figsize, constrained_layout=True)
+        fig = plt.figure(figsize=cfg.figsize, constrained_layout=True)
+        if cfg.show_stars:
+            gs = fig.add_gridspec(1, 2, width_ratios=[0.11, 1])
+            ax_star = fig.add_subplot(gs[0])
+            ax = fig.add_subplot(gs[1], sharey=ax_star)
+        else:
+            ax = fig.add_subplot(111)
     else:
         fig = ax.figure
     teff = np.linspace(max(cfg.teff_range[0], cfg.hz_teff_range[0]),
@@ -92,7 +102,10 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
         ax.xaxis.set_major_formatter(FixedFormatter([f"{t:,}" for t in ticks]))
         ax.xaxis.set_minor_locator(NullLocator())
     ax.set_xlabel("Instellation (S/S$_\\oplus$, Earth = 1366 W/m$^2$)")
-    ax.set_ylabel("Stellar effective temperature (K)")
+    if cfg.show_stars and "ax_star" in locals():
+        _draw_stars(ax_star, cfg)
+    else:
+        ax.set_ylabel("Stellar effective temperature (K)")
     ax.set_title(cfg.title)
     if cfg.show_legend:
         ax.legend(loc="upper left" if cfg.invert_x else "upper right", fontsize=8, framealpha=0.9)
@@ -173,3 +186,23 @@ def _place_labels(fig, ax, planets, to_label, cfg):
                 break
         t.xyann = best[1]
         placed.append(best[2])
+
+
+def _draw_stars(ax_star, cfg):
+    """Example main-sequence stars as circles left of the y axis, diameter proportional to radius."""
+    t = main_sequence()
+    for spt in cfg.star_spts:
+        i = t["spt"].index(spt)
+        teff, lum = t["teff"][i], t["lum"][i]
+        r = float(radius_from_lum_teff(lum, teff))
+        ax_star.scatter(0, teff, s=(cfg.star_pt_per_rsun * r) ** 2, color=teff_to_rgb(teff),
+                        edgecolor="k", linewidth=0.5, clip_on=False, zorder=3)
+        ax_star.annotate(f"{spt}\n{r:.2g} R$_\\odot$", (0, teff), xytext=(0, -(cfg.star_pt_per_rsun * r) / 2 - 3),
+                         textcoords="offset points", ha="center", va="top", fontsize=6.5)
+    ax_star.set_xlim(-1, 1)
+    ax_star.set_xticks([])
+    ax_star.tick_params(axis="y", left=False, labelleft=False)
+    for sp in ax_star.spines.values():
+        sp.set_visible(False)
+    ax_star.set_ylabel("Stellar effective temperature (K)")
+    ax_star.set_title("Example stars\n(to scale)", fontsize=8)
