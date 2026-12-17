@@ -96,3 +96,24 @@ def test_zsom_dry_ordering_and_leconte():
     assert (LIMITS["zsom13_dry_albedo0p8"].seff(t) > LIMITS["zsom13_dry_albedo0p2"].seff(t)).all()
     assert (LIMITS["zsom13_dry_albedo0p2"].seff(t) > LIMITS["k13_runaway_greenhouse"].seff(t)).all()   # dry limit is inside the runaway edge
     assert abs(float(LIMITS["leconte13_runaway_sun"].seff(5780)) - 1.098) < 0.001
+
+
+def test_kasting93_reproduces_table_III():
+    """All three stellar types of Kasting+93 Table III, for all six limits (S_eff in 1360 W/m^2 units)."""
+    TAB = {"recent_venus": (1.60, 1.76, 2.00), "runaway_greenhouse": (1.05, 1.41, 1.90), "water_loss": (1.00, 1.10, 1.25),
+           "co2_condensation": (0.46, 0.53, 0.61), "maximum_greenhouse": (0.27, 0.36, 0.46), "early_mars": (0.24, 0.32, 0.41)}
+    for k, vals in TAB.items():
+        for teff, s in zip((3700, 5700, 7200), vals):
+            assert float(LIMITS["kasting93_" + k].seff(teff)) == pytest.approx(s * 1360 / 1366, abs=2e-4), (k, teff)
+
+
+def test_kasting93_ordering_and_wolf_toon():
+    import numpy as np
+    t = np.linspace(3700, 7200, 30)
+    order = ["recent_venus", "runaway_greenhouse", "water_loss", "co2_condensation", "maximum_greenhouse", "early_mars"]
+    for a, b in zip(order, order[1:]):
+        assert (LIMITS["kasting93_" + a].seff(t) > LIMITS["kasting93_" + b].seff(t)).all(), (a, b)
+    # Wolf & Toon: the 3-D thresholds lie beyond Kopparapu's 1-D inner edge for the Sun; the 2014 +15.5% run (Ts = 312.9 K)
+    # is hotter than the 310 K limit (+12.5%) but short of the water-loss limit (+19%)
+    w14, w15h, w15w = (float(LIMITS[k].seff(5780)) for k in ("wt14_hottest_stable_3d", "wt15_human_310K_3d", "wt15_water_loss_3d"))
+    assert float(LIMITS["k13_moist_greenhouse"].seff(5780)) < w15h < w14 < w15w

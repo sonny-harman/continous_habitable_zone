@@ -71,5 +71,16 @@ table). The edges sit at ~2.9 and ~6.9 S⊕, beyond the default x-range: use `--
 `zsom-dry-0p8` (outer edge: Kopparapu 2013 maximum greenhouse).
 Leconte et al. 2013 (3-D) reports one number, a runaway threshold of ~375 W/m² of mean (S/4) flux for Earth, i.e.
 S = 1.098 S⊕, with no Teff dependence, so `leconte13_runaway_sun` is flat (preset `leconte-3d`); `r18_leconte_inner`
-is a Teff-dependent version. Not yet included: Wolf & Toon 2014 (3-D) and Kasting et al. 1993, which are not on arXiv
-and need the paper or its tables.
+is a Teff-dependent version.
+Kasting, Whitmire & Reynolds 1993 gives S_eff for six limits (recent Venus, runaway greenhouse, water loss, first CO₂
+condensation, maximum greenhouse, early Mars) for M0 (3700 K), G2 (5700 K) and F0 (7200 K) stars in its Table III, and
+says the temperature dependence is the quadratic through those three points; that is what is used (exact through all
+three, 3700–7200 K, normalised to 1360 W/m² and rescaled). Presets: `kasting93` (water loss to maximum greenhouse),
+`kasting93-runaway`, `kasting93-optimistic` (recent Venus to early Mars). The solar column reproduces the 0.75, 0.84, 0.95,
+1.37, 1.67 and 1.77 AU of the paper.
+Wolf & Toon (3-D, Sun only, no Teff dependence, so drawn flat): `wt15_water_loss_3d` (+19 % of 1361.27 W/m², 0.92 AU),
+`wt15_human_310K_3d` (+12.5 %, global-mean surface temperature above 310 K, 0.94 AU; Wolf & Toon 2015) and
+`wt14_hottest_stable_3d` (+15.5 % of 1367 W/m², the hottest climate their 2014 GCM held stable; a lower bound on the
+inner edge, not a threshold). Presets `wolf-toon-water-loss`, `wolf-toon-310K`, `wolf-toon-2014`, each with
+Kopparapu 2013's maximum greenhouse as outer edge. The Wolf & Toon 2013 Archean paper has no habitable-zone limits and
+is not used.

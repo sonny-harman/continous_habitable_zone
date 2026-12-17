@@ -71,6 +71,17 @@ for _a in ("0p2", "0p8"):
                                      f"Dry-planet inner edge, albedo {_a.replace('p', '.')} (Zsom+13 inner, Kopparapu+13 outer)", **_BLUE)
 PRESETS["leconte-3d"] = Band("leconte13_runaway_sun", "k13_maximum_greenhouse",
                              "3-D runaway greenhouse inner edge (Leconte+13, Sun only; Kopparapu+13 outer)", **_BLUE)
+for _k, _lab, _in, _out in (
+        ("kasting93", "Conservative HZ (Kasting+93: water loss - maximum greenhouse)", "water_loss", "maximum_greenhouse"),
+        ("kasting93-runaway", "Runaway-greenhouse HZ (Kasting+93: runaway - maximum greenhouse)", "runaway_greenhouse", "maximum_greenhouse"),
+        ("kasting93-optimistic", "Optimistic HZ (Kasting+93: recent Venus - early Mars)", "recent_venus", "early_mars")):
+    PRESETS[_k] = Band("kasting93_" + _in, "kasting93_" + _out, _lab, **_BLUE)
+PRESETS["wolf-toon-water-loss"] = Band("wt15_water_loss_3d", "k13_maximum_greenhouse",
+                                       "3-D water-loss inner edge (Wolf & Toon 2015, Sun only; Kopparapu+13 outer)", **_BLUE)
+PRESETS["wolf-toon-310K"] = Band("wt15_human_310K_3d", "k13_maximum_greenhouse",
+                                 "3-D 310 K inner edge (Wolf & Toon 2015, Sun only; Kopparapu+13 outer)", **_BLUE)
+PRESETS["wolf-toon-2014"] = Band("wt14_hottest_stable_3d", "k13_maximum_greenhouse",
+                                 "3-D hottest stable climate (Wolf & Toon 2014, Sun only; Kopparapu+13 outer)", **_BLUE)
 _CYCLE = ["#2ec4b6", "#c77dff", "#ffb703", "#ff7096", "#9bde5a", "#ff8c42"]     # colours for custom/compared bands
 
 

@@ -1349,6 +1349,228 @@
     "tol": 0.001,
     "note": "375 W/m2 x 4 / 1366 W/m2"
    }
+  },
+  {
+   "key": "kasting93_recent_venus",
+   "label": "Inner: recent Venus",
+   "group": "Kasting et al. 1993",
+   "citation": "Kasting, Whitmire & Reynolds 1993, Icarus 101, 108 (Table III)",
+   "doi": "10.1006/icar.1993.1010",
+   "kind": "polynomial",
+   "norm_wm2": 1360.0,
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "s0": 1.7702034,
+    "a": 0.00012937143,
+    "b": 2.2857143e-08,
+    "c": 0.0,
+    "d": 0.0
+   },
+   "note": "Table III gives S_eff for M0 (3700 K), G2 (5700 K) and F0 (7200 K) stars; the paper corrects the critical fluxes for stellar temperature by quadratically fitting those three values (Sect. 4), which is what this is (exact through all three). Flux normalised to 1360 W/m^2, rescaled to 1366 here. Recent Venus for M0/F0 and early Mars for M0/F0 were scaled by the paper from the water-loss and maximum-greenhouse values respectively.",
+   "check": {
+    "teff": 5700,
+    "seff": 1.7523,
+    "tol": 0.0005,
+    "note": "Table III, G2 star, S_eff x 1360/1366"
+   }
+  },
+  {
+   "key": "kasting93_runaway_greenhouse",
+   "label": "Inner: runaway greenhouse",
+   "group": "Kasting et al. 1993",
+   "citation": "Kasting, Whitmire & Reynolds 1993, Icarus 101, 108 (Table III)",
+   "doi": "10.1006/icar.1993.1010",
+   "kind": "polynomial",
+   "norm_wm2": 1360.0,
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "s0": 1.431373,
+    "a": 0.00027051429,
+    "b": 4.1904762e-08,
+    "c": 0.0,
+    "d": 0.0
+   },
+   "note": "Table III gives S_eff for M0 (3700 K), G2 (5700 K) and F0 (7200 K) stars; the paper corrects the critical fluxes for stellar temperature by quadratically fitting those three values (Sect. 4), which is what this is (exact through all three). Flux normalised to 1360 W/m^2, rescaled to 1366 here. Recent Venus for M0/F0 and early Mars for M0/F0 were scaled by the paper from the water-loss and maximum-greenhouse values respectively.",
+   "check": {
+    "teff": 5700,
+    "seff": 1.4038,
+    "tol": 0.0005,
+    "note": "Table III, G2 star, S_eff x 1360/1366"
+   }
+  },
+  {
+   "key": "kasting93_water_loss",
+   "label": "Inner: water loss (moist greenhouse)",
+   "group": "Kasting et al. 1993",
+   "citation": "Kasting, Whitmire & Reynolds 1993, Icarus 101, 108 (Table III)",
+   "doi": "10.1006/icar.1993.1010",
+   "kind": "polynomial",
+   "norm_wm2": 1360.0,
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "s0": 1.1063771,
+    "a": 8.0857143e-05,
+    "b": 1.4285714e-08,
+    "c": 0.0,
+    "d": 0.0
+   },
+   "note": "Table III gives S_eff for M0 (3700 K), G2 (5700 K) and F0 (7200 K) stars; the paper corrects the critical fluxes for stellar temperature by quadratically fitting those three values (Sect. 4), which is what this is (exact through all three). Flux normalised to 1360 W/m^2, rescaled to 1366 here. Recent Venus for M0/F0 and early Mars for M0/F0 were scaled by the paper from the water-loss and maximum-greenhouse values respectively.",
+   "check": {
+    "teff": 5700,
+    "seff": 1.0952,
+    "tol": 0.0005,
+    "note": "Table III, G2 star, S_eff x 1360/1366"
+   }
+  },
+  {
+   "key": "kasting93_co2_condensation",
+   "label": "Outer: 1st CO2 condensation",
+   "group": "Kasting et al. 1993",
+   "citation": "Kasting, Whitmire & Reynolds 1993, Icarus 101, 108 (Table III)",
+   "doi": "10.1006/icar.1993.1010",
+   "kind": "polynomial",
+   "norm_wm2": 1360.0,
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "s0": 0.53367162,
+    "a": 4.6314286e-05,
+    "b": 5.2380952e-09,
+    "c": 0.0,
+    "d": 0.0
+   },
+   "note": "Table III gives S_eff for M0 (3700 K), G2 (5700 K) and F0 (7200 K) stars; the paper corrects the critical fluxes for stellar temperature by quadratically fitting those three values (Sect. 4), which is what this is (exact through all three). Flux normalised to 1360 W/m^2, rescaled to 1366 here. Recent Venus for M0/F0 and early Mars for M0/F0 were scaled by the paper from the water-loss and maximum-greenhouse values respectively.",
+   "check": {
+    "teff": 5700,
+    "seff": 0.5277,
+    "tol": 0.0005,
+    "note": "Table III, G2 star, S_eff x 1360/1366"
+   }
+  },
+  {
+   "key": "kasting93_maximum_greenhouse",
+   "label": "Outer: maximum greenhouse",
+   "group": "Kasting et al. 1993",
+   "citation": "Kasting, Whitmire & Reynolds 1993, Icarus 101, 108 (Table III)",
+   "doi": "10.1006/icar.1993.1010",
+   "kind": "polynomial",
+   "norm_wm2": 1360.0,
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "s0": 0.3646301,
+    "a": 5.8371429e-05,
+    "b": 6.1904762e-09,
+    "c": 0.0,
+    "d": 0.0
+   },
+   "note": "Table III gives S_eff for M0 (3700 K), G2 (5700 K) and F0 (7200 K) stars; the paper corrects the critical fluxes for stellar temperature by quadratically fitting those three values (Sect. 4), which is what this is (exact through all three). Flux normalised to 1360 W/m^2, rescaled to 1366 here. Recent Venus for M0/F0 and early Mars for M0/F0 were scaled by the paper from the water-loss and maximum-greenhouse values respectively.",
+   "check": {
+    "teff": 5700,
+    "seff": 0.3584,
+    "tol": 0.0005,
+    "note": "Table III, G2 star, S_eff x 1360/1366"
+   }
+  },
+  {
+   "key": "kasting93_early_mars",
+   "label": "Outer: early Mars",
+   "group": "Kasting et al. 1993",
+   "citation": "Kasting, Whitmire & Reynolds 1993, Icarus 101, 108 (Table III)",
+   "doi": "10.1006/icar.1993.1010",
+   "kind": "polynomial",
+   "norm_wm2": 1360.0,
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "s0": 0.32415086,
+    "a": 5.2342857e-05,
+    "b": 5.7142857e-09,
+    "c": 0.0,
+    "d": 0.0
+   },
+   "note": "Table III gives S_eff for M0 (3700 K), G2 (5700 K) and F0 (7200 K) stars; the paper corrects the critical fluxes for stellar temperature by quadratically fitting those three values (Sect. 4), which is what this is (exact through all three). Flux normalised to 1360 W/m^2, rescaled to 1366 here. Recent Venus for M0/F0 and early Mars for M0/F0 were scaled by the paper from the water-loss and maximum-greenhouse values respectively.",
+   "check": {
+    "teff": 5700,
+    "seff": 0.3186,
+    "tol": 0.0005,
+    "note": "Table III, G2 star, S_eff x 1360/1366"
+   }
+  },
+  {
+   "key": "wt14_hottest_stable_3d",
+   "label": "Hottest stable 3-D Earth climate (+15.5% S0; lower bound on inner edge)",
+   "group": "Wolf & Toon (3-D)",
+   "citation": "Wolf & Toon 2014, GRL 41, 167 (doi 10.1002/2013GL058376)",
+   "doi": "10.1002/2013GL058376",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.1558,
+   "note": "CAM-based 3-D GCM, Sun only. The paper simulates up to +15.5% of 1367 W/m2 and finds Earth still stable (Ts = 312.9 K, stratospheric H2O ~1e-6), so this is a LOWER BOUND on where the inner edge can be, not a measured threshold; it is drawn flat in Teff because the paper has no Teff dependence.",
+   "check": {
+    "teff": 5780,
+    "seff": 1.1559,
+    "tol": 0.0005,
+    "note": "1.155 x 1367 / 1366"
+   }
+  },
+  {
+   "key": "wt15_human_310K_3d",
+   "label": "Inner: 310 K surface limit for humans (3-D, Sun only)",
+   "group": "Wolf & Toon (3-D)",
+   "citation": "Wolf & Toon 2015, JGR Atmos. 120, 5775 (doi 10.1002/2015JD023302)",
+   "doi": "10.1002/2015JD023302",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.1211,
+   "note": "3-D GCM, Sun only: global-mean surface temperature exceeds 310 K at +12.5% of 1361.27 W/m2 = 1531.43 W/m2 (0.94 AU). Habitability for human life, not water loss. Flat in Teff (no Teff dependence in the paper).",
+   "check": {
+    "teff": 5780,
+    "seff": 1.1211,
+    "tol": 0.0005,
+    "note": "1531.43 / 1366"
+   }
+  },
+  {
+   "key": "wt15_water_loss_3d",
+   "label": "Inner: water-loss limit (3-D, Sun only)",
+   "group": "Wolf & Toon (3-D)",
+   "citation": "Wolf & Toon 2015, JGR Atmos. 120, 5775 (doi 10.1002/2015JD023302)",
+   "doi": "10.1002/2015JD023302",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.1859,
+   "note": "3-D GCM, Sun only: significant water loss to space begins at +19% of 1361.27 W/m2 = 1619.91 W/m2 (0.92 AU; whole ocean lost in ~3.5 Gyr). The same paper finds Earth stable against a thermal runaway up to at least +21% S0. Flat in Teff.",
+   "check": {
+    "teff": 5780,
+    "seff": 1.1859,
+    "tol": 0.0005,
+    "note": "1619.91 / 1366"
+   }
   }
  ]
 }
