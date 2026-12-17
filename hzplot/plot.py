@@ -152,6 +152,8 @@ MARKER_SETS = {
     "kasting88": ["kasting88_water_loss", "kasting88_runaway"],
     "hart79": ["hart79_chz_inner", "hart79_chz_outer"],
     "goldblatt13": ["goldblatt13_cloudfree_runaway"],
+    "way16": ["way16_slow_rotator_2p9Gya", "way16_slow_rotator_0p715Gya"],
+    "wordsworth15": ["wordsworth15_early_mars_flux"],
 }
 
 

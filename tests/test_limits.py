@@ -133,6 +133,7 @@ def test_marker_limits_match_paper_numbers():
         "hart79_chz_inner": 1 / 0.958**2, "hart79_chz_outer": 1 / 1.004**2,
         "wt15_water_loss_3d": 1619.91 / 1366, "wt15_human_310K_3d": 1531.43 / 1366,
         "wt14_hottest_stable_3d": 1.155 * 1367 / 1366,
+        "way16_slow_rotator_2p9Gya": 1.46, "way16_slow_rotator_0p715Gya": 1.70, "wordsworth15_early_mars_flux": 441.1 / 1366,
     }
     for k, v in expect.items():
         assert float(LIMITS[k].seff(5780)) == pytest.approx(v, abs=6e-4), k

@@ -91,6 +91,12 @@ limit key (`--list-limits`), and `PlotConfig.markers` / `marker_teff` do the sam
   rows of the stars they used. A lower bound on the inner edge; the 1-D M-star inner edge is ~1200 W/m².
 - `kasting88`: Kasting 1988, 1-D: rapid water loss above 1.1 S₀ ("as low as"), cloud-free runaway greenhouse at 1.4 S₀.
 - `hart79`: Hart 1979 continuously habitable zone for the Sun, 0.958–1.004 AU, as present-day flux at those distances.
+- `way16`: Way et al. 2016, 3-D early Venus (Magellan topography, shallow ocean, modern 116.75-day solar day): temperate at
+  1.46 S⊕ (2.9 Gya Sun, 11 °C) and 1.70 S⊕ (0.715 Gya Sun), so lower bounds on the inner edge for a slow rotator; the same world
+  rotating once per 16 days is ~45 K warmer, so rotation matters a lot. Plotted on the Sun's row.
+- `wordsworth15`: Wordsworth et al. 2015, a **reference point, not a limit**: Mars's received flux 3.8 Ga, 441.1 W/m² (0.323 S⊕),
+  at which their 3-D model with 1 bar of CO₂ is cold and icy. The paper's warm-and-wet case used an artificially high flux
+  (764.5 W/m², 0.56 S⊕, which the authors call nominally unphysical), which is not shown because it is not a threshold.
 - `goldblatt13`: Goldblatt et al. 2013. The paper gives a 282 W/m² emission limit and 286 W/m² absorbed at present insolation
   for a cloud-free steam atmosphere; the marker, 282/286 = 0.986 S⊕, is derived here, assuming absorption scales
   linearly with insolation (documented on the entry).

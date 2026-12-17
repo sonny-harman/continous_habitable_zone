@@ -1981,6 +1981,69 @@
     "tol": 0.0005,
     "note": "paper value converted to S/S_earth (1366 W/m2)"
    }
+  },
+  {
+   "key": "way16_slow_rotator_2p9Gya",
+   "label": "Hottest stable run, slow-rotating Venus, 2.9 Gya Sun (3-D)",
+   "group": "Way et al. 2016 (3-D, early Venus)",
+   "citation": "Way et al. 2016, GRL 43, 8376",
+   "doi": "10.1002/2016GL069790",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.46,
+   "marker_label": "Way+16 slow rotator, 2.9 Gya (1.46)",
+   "note": "ROCKE-3D 3-D GCM of early Venus (Magellan topography, ~310 m global ocean, Earth-like N2 atmosphere, modern 116.75-day solar day, i.e. slow rotation): the world stays temperate. S0X in the paper is the flux relative to present Earth. Plotted on the Sun's row although the Sun's spectrum is that of the stated age. A faster rotator (16 Earth days) at the 1.46 flux is ~45 K warmer (56 C), so the limit depends strongly on rotation. Sim A: S0X = 1.46 (2001 W/m2), global-mean surface air temperature 11 C. A lower bound on the inner edge, not a measured threshold.",
+   "check": {
+    "teff": 5780,
+    "seff": 1.46,
+    "tol": 0.0005,
+    "note": "paper value as S/S_earth"
+   }
+  },
+  {
+   "key": "way16_slow_rotator_0p715Gya",
+   "label": "Hottest stable run, slow-rotating Venus, 0.715 Gya Sun (3-D)",
+   "group": "Way et al. 2016 (3-D, early Venus)",
+   "citation": "Way et al. 2016, GRL 43, 8376",
+   "doi": "10.1002/2016GL069790",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.7,
+   "marker_label": "Way+16 slow rotator, 0.715 Gya (1.70)",
+   "note": "ROCKE-3D 3-D GCM of early Venus (Magellan topography, ~310 m global ocean, Earth-like N2 atmosphere, modern 116.75-day solar day, i.e. slow rotation): the world stays temperate. S0X in the paper is the flux relative to present Earth. Plotted on the Sun's row although the Sun's spectrum is that of the stated age. A faster rotator (16 Earth days) at the 1.46 flux is ~45 K warmer (56 C), so the limit depends strongly on rotation. Sim B: S0X = 1.70 (2357 W/m2), only ~4 C warmer than Sim A. A lower bound on the inner edge, not a measured threshold.",
+   "check": {
+    "teff": 5780,
+    "seff": 1.7,
+    "tol": 0.0005,
+    "note": "paper value as S/S_earth"
+   }
+  },
+  {
+   "key": "wordsworth15_early_mars_flux",
+   "label": "Early Mars received flux, 3.8 Ga (reference, not a limit)",
+   "group": "Wordsworth et al. 2015 (3-D, early Mars)",
+   "citation": "Wordsworth et al. 2015, JGR Planets 120, 1201",
+   "doi": "10.1002/2015JE004787",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 0.32291,
+   "marker_label": "Early Mars 3.8 Ga (Wordsworth+15)",
+   "note": "NOT a climate-model limit. The paper takes the flux Mars received ~3.8 Ga, 0.75 of today's, F = 441.1 W/m2 = 0.323 S_earth, and finds that a 3-D model with a 1-bar CO2 atmosphere and no extra warming is cold and icy there; a warm, wet early Mars needed an artificially high flux (764.5 W/m2 = 0.56 S_earth, which the authors call nominally unphysical) or added greenhouse absorption. This flux matches the classical early-Mars outer edge (0.32 S_earth for the Sun).",
+   "check": {
+    "teff": 5780,
+    "seff": 0.3229,
+    "tol": 0.0005,
+    "note": "paper value as S/S_earth"
+   }
   }
  ]
 }
