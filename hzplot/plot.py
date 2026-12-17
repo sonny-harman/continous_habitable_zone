@@ -22,10 +22,46 @@ class Band:
     dark_alpha: float | None = None
 
 
-CONSERVATIVE = Band("runaway_greenhouse", "maximum_greenhouse", "Conservative HZ", "#1f5fa8", 0.65,
-                    dark_color="#2f7be0", dark_alpha=0.85)
-OPTIMISTIC = Band("recent_venus", "early_mars", "Optimistic HZ", "#8ec3ee", 0.55,
-                  dark_color="#4fa8ff", dark_alpha=0.42)
+CONSERVATIVE = Band("k13_runaway_greenhouse", "k13_maximum_greenhouse", "Conservative HZ (Kopparapu+13)",
+                    "#1f5fa8", 0.65, dark_color="#2f7be0", dark_alpha=0.85)
+OPTIMISTIC = Band("k13_recent_venus", "k13_early_mars", "Optimistic HZ (Kopparapu+13)",
+                  "#8ec3ee", 0.55, dark_color="#4fa8ff", dark_alpha=0.42)
+
+# Named presets for the CLI / web drop-downs. Any (inner, outer) pair of LIMITS keys also works.
+PRESETS = {
+    "conservative": CONSERVATIVE,
+    "optimistic": OPTIMISTIC,
+    "moist": Band("k13_moist_greenhouse", "k13_maximum_greenhouse", "Moist-greenhouse HZ (Kopparapu+13)",
+                  "#1f5fa8", 0.65, dark_color="#2f7be0", dark_alpha=0.85),
+    "conservative-2014": Band("k14_runaway_greenhouse_1Me", "k14_maximum_greenhouse",
+                              "Conservative HZ, 1 M⊕ (Kopparapu+14)", "#1f5fa8", 0.65,
+                              dark_color="#2f7be0", dark_alpha=0.85),
+    "optimistic-2014": Band("k14_recent_venus", "k14_early_mars", "Optimistic HZ (Kopparapu+14)",
+                            "#8ec3ee", 0.55, dark_color="#4fa8ff", dark_alpha=0.42),
+}
+_CYCLE = ["#2ec4b6", "#c77dff", "#ffb703", "#ff7096"]     # colours for custom bands
+
+
+def make_band(inner: str, outer: str, label: str | None = None, color: str | None = None, alpha=0.4):
+    """Band between any two registered limits (keys in LIMITS)."""
+    for k in (inner, outer):
+        if k not in LIMITS:
+            raise KeyError(f"unknown limit {k!r}; available: {', '.join(LIMITS)}")
+    if LIMITS[inner].seff(5780.0) <= LIMITS[outer].seff(5780.0):
+        raise ValueError(f"{inner!r} must be the inner (higher-flux) edge and {outer!r} the outer one")
+    label = label or f"{LIMITS[inner].label} – {LIMITS[outer].label}"
+    c = color or _CYCLE[0]
+    return Band(inner, outer, label, c, alpha, dark_color=c, dark_alpha=alpha)
+
+
+def parse_band(spec: str, index: int = 0) -> Band:
+    """'optimistic' (preset) or 'inner_key:outer_key[:label]' (custom)."""
+    if spec in PRESETS:
+        return PRESETS[spec]
+    parts = spec.split(":", 2)
+    if len(parts) < 2:
+        raise KeyError(f"unknown band {spec!r}; presets: {', '.join(PRESETS)}; or inner:outer")
+    return make_band(parts[0], parts[1], parts[2] if len(parts) == 3 else None, _CYCLE[index % len(_CYCLE)])
 
 
 @dataclass

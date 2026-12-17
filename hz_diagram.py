@@ -5,12 +5,15 @@ import argparse
 import matplotlib
 matplotlib.use("Agg")
 from hzplot import PlotConfig, make_figure, load_planets
-from hzplot.plot import CONSERVATIVE, OPTIMISTIC
+from hzplot import LIMITS
+from hzplot.plot import PRESETS, parse_band
 
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("-o", "--out", default="hz_diagram.png")
-ap.add_argument("--bands", nargs="+", default=["optimistic", "conservative"],
-                choices=["optimistic", "conservative"])
+ap.add_argument("--bands", nargs="+", default=["optimistic", "conservative"], metavar="BAND",
+                help="presets (%s) and/or custom inner_key:outer_key[:label]; later bands draw on top"
+                     % ", ".join(PRESETS))
+ap.add_argument("--list-limits", action="store_true", help="print available limit keys and exit")
 ap.add_argument("--groups", nargs="+", default=None)
 ap.add_argument("--planets", nargs="+", default=None, help="planet names to include")
 ap.add_argument("--no-labels", action="store_true")
@@ -33,6 +36,10 @@ ap.add_argument("--no-stars", action="store_true", help="hide the example host s
 ap.add_argument("--legend", action="store_true")
 ap.add_argument("--dpi", type=int, default=200)
 a = ap.parse_args()
+if a.list_limits:
+    for k, l in LIMITS.items():
+        print(f"{k:34s} {l.group:24s} {l.label}")
+    raise SystemExit
 
 planets = load_planets(names=a.planets, groups=a.groups)
 if not a.no_archive:
@@ -41,7 +48,7 @@ if not a.no_archive:
     print(f"{len(found)} archive planets (R<{a.rmax} Re, {a.smin:g}-{a.smax:g} W/m^2); data in {a.archive_csv}")
     planets += found
 planets = [p for p in planets if p.name not in a.exclude]
-cfg = PlotConfig(bands=[{"optimistic": OPTIMISTIC, "conservative": CONSERVATIVE}[b] for b in a.bands],
+cfg = PlotConfig(bands=[parse_band(b, i) for i, b in enumerate(a.bands)],
                  planets=planets, show_legend=a.legend, show_stars=not a.no_stars, label_archive=not a.no_archive_labels, pt_per_rearth=a.pt_per_rearth,
                  show_labels=not a.no_labels, show_limit_lines=a.lines,
                  log_x=not a.linear, flux_range=(a.xmin, a.xmax), invert_x=not a.no_invert, dark=not a.light)

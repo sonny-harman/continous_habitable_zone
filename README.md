@@ -13,15 +13,17 @@ Python use (this is what a web front-end would drive):
     fig, ax = make_figure(cfg)
 
 ## Layout
-- `hzplot/limits.py` – registry of limits (Kopparapu et al. 2013 so far). Add a `Limit`/`FixedLimit` to add a paper.
+- `hzplot/data/limits.json` + `hzplot/limits.py` – registry of literature limits (Kopparapu et al. 2013 and 2014 so far).
+  Add a paper by adding entries to the JSON (kinds: `polynomial`, `table`, `fixed`); no code changes. `python hz_diagram.py --list-limits` shows the keys.
 - `hzplot/stars.py` + `data/main_sequence.csv` – Teff → L, M (main sequence).
 - `hzplot/planets.py` + `data/planets.csv` – Solar System planets.
 - `hzplot/archive.py` – NASA Exoplanet Archive query (exoplanets).
 - `hzplot/plot.py` – `PlotConfig` (every UI knob: bands, planets, ranges, labels, theme) and `make_figure`.
 
 ## Caveats – verify before publishing
-- Kopparapu coefficients and the main-sequence CSV were entered from memory, not downloaded. The Sun check
-  reproduces the paper's 0.75/0.97/0.99/1.70/1.77 AU, but check the CSV against Mamajek's table.
+- The Kopparapu 2013 and 2014 coefficients were checked against Table 3 of arXiv:1301.6674 and Table 1 of
+  arXiv:1404.5292 (the 2014 table gives 3–4 significant figures; the paper also offers an ASCII file with more).
+  The main-sequence CSV (L, mass, radius) was typed from memory: check it against Mamajek's table.
 - Kopparapu's fits are valid for 2600–7200 K. Bands are drawn down to 2500 K (`hz_teff_range`) so they
   cover TRAPPIST-1 (2566 K); the 2500–2600 K stretch is a small extrapolation of the polynomials.
 - I couldn't view the reference image, so the axes (Teff vs. log instellation) are my interpretation.
@@ -40,3 +42,12 @@ Example host stars (G2V…M7V) are drawn left of the y axis with diameter ∝ st
 (`radius_Rsun` column of `hzplot/data/main_sequence.csv`, typed from memory after Mamajek's table: verify).
 Star colours are the blackbody colour seen by the eye (Planck spectrum × CIE 1931 colour-matching functions → sRGB), shown on a dark panel.
 `--no-stars` hides them; the plot is dark-themed by default (`--light` for a white background); `star_spts` / `star_pt_per_rsun` in `PlotConfig` choose which stars and the scale.
+
+## Choosing limits / bands
+    python hz_diagram.py --bands optimistic conservative            # default (Kopparapu 2013)
+    python hz_diagram.py --bands optimistic-2014 conservative-2014  # Kopparapu 2014 (1 Earth mass)
+    python hz_diagram.py --bands k14_runaway_greenhouse_0p1Me:k14_maximum_greenhouse:"0.1 M_earth"
+Presets: conservative, optimistic, moist, conservative-2014, optimistic-2014. A custom band is
+`inner_key:outer_key[:label]` with any two keys from `--list-limits` (inner = the higher-flux edge).
+Kopparapu 2014 supersedes the 2013 fits (corrected H2O absorption); its runaway-greenhouse limit depends on
+planet mass (0.1, 1, 5 M_earth). `pytest tests` checks every limit against the solar-case value in its paper.

@@ -1,76 +1,78 @@
-"""Habitable-zone limits from the literature.
+"""Habitable-zone limits from the literature, loaded from data/limits.json.
 
-Every limit is a `Limit` in the LIMITS registry. To add another paper's limits,
-register one more `Limit` (polynomial in Teff) or a `FixedLimit` (a fixed
-instellation); nothing else in the package needs to change.
+To add a paper's limits, add entries to limits.json -- no code changes needed. Kinds:
+  polynomial : S_eff = s0 + a*T + b*T^2 + c*T^3 + d*T^4, T = Teff - 5780 K   (Kopparapu-style)
+  table      : S_eff given at (teff, s) points, interpolated (PCHIP) between them
+  fixed      : one S_eff for every star
+S_eff is in units of Earth's insolation (1366 W/m^2). Each entry has a validity `teff_range`, a
+`group` (for drop-downs), a citation/DOI, and optionally a `check` (the distance in AU the paper
+quotes for the Sun) that tests/test_limits.py verifies.
 
-Kopparapu et al. (2013, ApJ 765, 131; erratum 2014, ApJ 787, L29):
-    S_eff = S0 + a*T + b*T^2 + c*T^3 + d*T^4,   T = Teff - 5780 K
+Kopparapu et al. (2013, ApJ 765, 131) and (2014, ApJL 787, L29):
     d [AU] = sqrt( (L/Lsun) / S_eff )
-valid for 2600 K <= Teff <= 7200 K (1 Earth-mass planet for the runaway limit).
-Coefficients below were typed from memory of Table 3 -- verify against the paper
-before publishing. Sanity check: for the Sun this gives 0.75 / 0.97 / 0.99 / 1.70 / 1.77 AU
-(Recent Venus / Runaway / Moist / Maximum greenhouse / Early Mars), as in the paper.
 """
 from __future__ import annotations
-from dataclasses import dataclass
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
 import numpy as np
 
 T_SUN = 5780.0
 S_EARTH = 1366.0   # W/m^2, Earth's insolation: the S_eff = 1 reference / normalisation
+_JSON = Path(__file__).parent / "data" / "limits.json"
 
 
 @dataclass(frozen=True)
 class Limit:
     key: str
     label: str
+    group: str
     citation: str
-    s0: float
-    a: float
-    b: float
-    c: float
-    d: float
+    kind: str
     teff_range: tuple = (2600.0, 7200.0)
+    doi: str = ""
+    coeffs: dict = field(default_factory=dict, hash=False, compare=False)
+    points: tuple = ()                    # for kind == "table": ((teff, s), ...)
+    s: float = 1.0                        # for kind == "fixed"
+    mass_earth: float | None = None       # planet mass the limit was computed for, if specified
+    check: dict | None = None
 
     def seff(self, teff):
-        t = np.asarray(teff, dtype=float) - T_SUN
-        return self.s0 + self.a * t + self.b * t**2 + self.c * t**3 + self.d * t**4
+        teff = np.asarray(teff, dtype=float)
+        if self.kind == "polynomial":
+            t = teff - T_SUN
+            c = self.coeffs
+            return c["s0"] + c["a"] * t + c["b"] * t**2 + c["c"] * t**3 + c["d"] * t**4
+        if self.kind == "table":
+            from scipy.interpolate import PchipInterpolator
+            x, y = zip(*self.points)
+            return PchipInterpolator(x, y)(np.clip(teff, x[0], x[-1]))
+        if self.kind == "fixed":
+            return np.full_like(teff, self.s)
+        raise ValueError(f"unknown limit kind {self.kind!r}")
 
 
-@dataclass(frozen=True)
-class FixedLimit:
-    """A limit given as a single instellation (S/S_earth), independent of Teff."""
-    key: str
-    label: str
-    citation: str
-    s: float
-    teff_range: tuple = (0.0, 1e9)
-
-    def seff(self, teff):
-        return np.full_like(np.asarray(teff, dtype=float), self.s)
-
-
-K13 = "Kopparapu et al. 2013"
-LIMITS = {l.key: l for l in [
-    Limit("recent_venus", "Recent Venus", K13,
-          1.7753, 1.4316e-4, 2.9875e-9, -7.5702e-12, -1.1635e-15),
-    Limit("runaway_greenhouse", "Runaway greenhouse", K13,
-          1.0512, 1.3242e-4, 1.5418e-8, -7.9895e-12, -1.8328e-15),
-    Limit("moist_greenhouse", "Moist greenhouse", K13,
-          1.0140, 8.1774e-5, 1.7063e-9, -4.3241e-12, -6.6462e-16),
-    Limit("maximum_greenhouse", "Maximum greenhouse", K13,
-          0.3438, 5.8942e-5, 1.6558e-9, -3.0045e-12, -5.2983e-16),
-    Limit("early_mars", "Early Mars", K13,
-          0.3179, 5.4513e-5, 1.5313e-9, -2.7786e-12, -4.8997e-16),
-]}
+def load_limits(path=_JSON):
+    out = {}
+    for e in json.load(open(path))["limits"]:
+        e = dict(e)
+        e["teff_range"] = tuple(e.get("teff_range", (2600.0, 7200.0)))
+        e["points"] = tuple(map(tuple, e.get("points", ())))
+        if e["key"] in out:
+            raise ValueError(f"duplicate limit key {e['key']}")
+        out[e["key"]] = Limit(**e)
+    return out
 
 
-def hz_distance(limit: Limit | FixedLimit, teff, lum):
+LIMITS = load_limits()
+
+
+def hz_distance(limit: Limit, teff, lum):
     """Orbital distance (AU) of `limit` for a star with given Teff (K) and L (Lsun)."""
     return np.sqrt(np.asarray(lum, dtype=float) / limit.seff(teff))
 
 
-def hz_flux(limit: Limit | FixedLimit, teff):
+def hz_flux(limit: Limit, teff):
     """Instellation at `limit` in Earth units (S/S_earth). Independent of stellar L."""
     return limit.seff(teff)
 

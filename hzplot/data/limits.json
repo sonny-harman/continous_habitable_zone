@@ -1,0 +1,292 @@
+{
+ "_comment": "Habitable-zone limits. kind=polynomial: S_eff = s0 + a*T + b*T^2 + c*T^3 + d*T^4, T = Teff - 5780 K, in units of Earth's insolation. 'check' = distance (AU) the paper quotes for the Sun (L=1 Lsun, Teff=5780 K); tests/test_limits.py enforces it. Kopparapu 2014 supersedes the 2013 runaway-greenhouse/recent-Venus/maximum-greenhouse/early-Mars fits (the authors corrected H2O IR coefficients); its recent Venus, maximum greenhouse and early Mars limits do not depend on planet mass.",
+ "limits": [
+  {
+   "key": "k13_recent_venus",
+   "label": "Recent Venus",
+   "group": "Kopparapu et al. 2013",
+   "citation": "Kopparapu et al. 2013, ApJ 765, 131",
+   "doi": "10.1088/0004-637X/765/2/131",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "coeffs": {
+    "s0": 1.7753,
+    "a": 0.00014316,
+    "b": 2.9875e-09,
+    "c": -7.5702e-12,
+    "d": -1.1635e-15
+   },
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 0.75,
+    "tol": 0.01
+   }
+  },
+  {
+   "key": "k13_runaway_greenhouse",
+   "label": "Runaway greenhouse",
+   "group": "Kopparapu et al. 2013",
+   "citation": "Kopparapu et al. 2013, ApJ 765, 131",
+   "doi": "10.1088/0004-637X/765/2/131",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "coeffs": {
+    "s0": 1.0512,
+    "a": 0.00013242,
+    "b": 1.5418e-08,
+    "c": -7.9895e-12,
+    "d": -1.8328e-15
+   },
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 0.97,
+    "tol": 0.01
+   }
+  },
+  {
+   "key": "k13_moist_greenhouse",
+   "label": "Moist greenhouse",
+   "group": "Kopparapu et al. 2013",
+   "citation": "Kopparapu et al. 2013, ApJ 765, 131",
+   "doi": "10.1088/0004-637X/765/2/131",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "coeffs": {
+    "s0": 1.014,
+    "a": 8.1774e-05,
+    "b": 1.7063e-09,
+    "c": -4.3241e-12,
+    "d": -6.6462e-16
+   },
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 0.99,
+    "tol": 0.01
+   }
+  },
+  {
+   "key": "k13_maximum_greenhouse",
+   "label": "Maximum greenhouse",
+   "group": "Kopparapu et al. 2013",
+   "citation": "Kopparapu et al. 2013, ApJ 765, 131",
+   "doi": "10.1088/0004-637X/765/2/131",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "coeffs": {
+    "s0": 0.3438,
+    "a": 5.8942e-05,
+    "b": 1.6558e-09,
+    "c": -3.0045e-12,
+    "d": -5.2983e-16
+   },
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.7,
+    "tol": 0.01
+   }
+  },
+  {
+   "key": "k13_early_mars",
+   "label": "Early Mars",
+   "group": "Kopparapu et al. 2013",
+   "citation": "Kopparapu et al. 2013, ApJ 765, 131",
+   "doi": "10.1088/0004-637X/765/2/131",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "coeffs": {
+    "s0": 0.3179,
+    "a": 5.4513e-05,
+    "b": 1.5313e-09,
+    "c": -2.7786e-12,
+    "d": -4.8997e-16
+   },
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.77,
+    "tol": 0.01
+   }
+  },
+  {
+   "key": "k14_recent_venus",
+   "label": "Recent Venus",
+   "group": "Kopparapu et al. 2014",
+   "citation": "Kopparapu et al. 2014, ApJL 787, L29 (Table 1)",
+   "doi": "10.1088/2041-8205/787/2/L29",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "mass_earth": null,
+   "coeffs": {
+    "s0": 1.776,
+    "a": 0.0002136,
+    "b": 2.533e-08,
+    "c": -1.332e-11,
+    "d": -3.097e-15
+   },
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 0.75,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's S_eff_sun (the paper does not quote distances)"
+   }
+  },
+  {
+   "key": "k14_runaway_greenhouse_0p1Me",
+   "label": "Runaway greenhouse (0.1 M\u2295)",
+   "group": "Kopparapu et al. 2014",
+   "citation": "Kopparapu et al. 2014, ApJL 787, L29 (Table 1)",
+   "doi": "10.1088/2041-8205/787/2/L29",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "mass_earth": 0.1,
+   "coeffs": {
+    "s0": 0.99,
+    "a": 0.0001209,
+    "b": 1.404e-08,
+    "c": -7.418e-12,
+    "d": -1.713e-15
+   },
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.005,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's S_eff_sun (the paper does not quote distances)"
+   }
+  },
+  {
+   "key": "k14_runaway_greenhouse_1Me",
+   "label": "Runaway greenhouse (1 M\u2295)",
+   "group": "Kopparapu et al. 2014",
+   "citation": "Kopparapu et al. 2014, ApJL 787, L29 (Table 1)",
+   "doi": "10.1088/2041-8205/787/2/L29",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "mass_earth": 1.0,
+   "coeffs": {
+    "s0": 1.107,
+    "a": 0.0001332,
+    "b": 1.58e-08,
+    "c": -8.308e-12,
+    "d": -1.931e-15
+   },
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 0.95,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's S_eff_sun (the paper does not quote distances)"
+   }
+  },
+  {
+   "key": "k14_runaway_greenhouse_5Me",
+   "label": "Runaway greenhouse (5 M\u2295)",
+   "group": "Kopparapu et al. 2014",
+   "citation": "Kopparapu et al. 2014, ApJL 787, L29 (Table 1)",
+   "doi": "10.1088/2041-8205/787/2/L29",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "mass_earth": 5.0,
+   "coeffs": {
+    "s0": 1.188,
+    "a": 0.0001433,
+    "b": 1.707e-08,
+    "c": -8.968e-12,
+    "d": -2.084e-15
+   },
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 0.917,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's S_eff_sun (the paper does not quote distances)"
+   }
+  },
+  {
+   "key": "k14_maximum_greenhouse",
+   "label": "Maximum greenhouse",
+   "group": "Kopparapu et al. 2014",
+   "citation": "Kopparapu et al. 2014, ApJL 787, L29 (Table 1)",
+   "doi": "10.1088/2041-8205/787/2/L29",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "mass_earth": null,
+   "coeffs": {
+    "s0": 0.356,
+    "a": 6.171e-05,
+    "b": 1.698e-09,
+    "c": -3.198e-12,
+    "d": -5.575e-16
+   },
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.676,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's S_eff_sun (the paper does not quote distances)"
+   }
+  },
+  {
+   "key": "k14_early_mars",
+   "label": "Early Mars",
+   "group": "Kopparapu et al. 2014",
+   "citation": "Kopparapu et al. 2014, ApJL 787, L29 (Table 1)",
+   "doi": "10.1088/2041-8205/787/2/L29",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "mass_earth": null,
+   "coeffs": {
+    "s0": 0.32,
+    "a": 5.547e-05,
+    "b": 1.526e-09,
+    "c": -2.874e-12,
+    "d": -5.011e-16
+   },
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.768,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's S_eff_sun (the paper does not quote distances)"
+   }
+  }
+ ]
+}
