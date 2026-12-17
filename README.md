@@ -38,4 +38,5 @@ Labels are placed automatically to avoid overlaps, with thin leader lines.
 
 Example host stars (G2V…M7V) are drawn left of the y axis with diameter ∝ stellar radius
 (`radius_Rsun` column of `hzplot/data/main_sequence.csv`, typed from memory after Mamajek's table: verify).
+Star colours are the blackbody colour seen by the eye (Planck spectrum × CIE 1931 colour-matching functions → sRGB), shown on a dark panel.
 `--no-stars` hides them; `star_spts` / `star_pt_per_rsun` in `PlotConfig` choose which stars and the scale.

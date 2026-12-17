@@ -195,9 +195,13 @@ def _draw_stars(ax_star, cfg):
         i = t["spt"].index(spt)
         teff, r = t["teff"][i], float(t["radius"][i])
         ax_star.scatter(0, teff, s=(cfg.star_pt_per_rsun * r) ** 2, color=teff_to_rgb(teff),
-                        edgecolor="k", linewidth=0.5, clip_on=False, zorder=3)
-        ax_star.annotate(f"{spt}\n{r:.2g} R$_\\odot$", (0, teff), xytext=(0, -(cfg.star_pt_per_rsun * r) / 2 - 3),
-                         textcoords="offset points", ha="center", va="top", fontsize=6.5)
+                        edgecolor="none", clip_on=False, zorder=3)
+        below = teff > cfg.teff_range[0] + 150          # near the bottom edge, put the label above instead
+        half = cfg.star_pt_per_rsun * r / 2
+        ax_star.annotate(f"{spt}\n{r:.2g} R$_\\odot$", (0, teff),
+                         xytext=(0, -half - 3 if below else half + 3), textcoords="offset points",
+                         ha="center", va="top" if below else "bottom", fontsize=6.5, color="0.9")
+    ax_star.set_facecolor("#0a0a12")      # dark "sky" so near-white stars show their true colour
     ax_star.set_xlim(-1, 1)
     ax_star.set_xticks([])
     ax_star.tick_params(axis="y", left=False, labelleft=False)

@@ -31,13 +31,39 @@ def star_from_teff(teff, table=None):
     return lum, mass
 
 
-def teff_to_rgb(teff, saturation=2.2):
-    """Approximate blackbody colour (sRGB, 0-1) for 1000-40000 K (Tanner Helland's fit)."""
-    t = float(np.clip(teff, 1000, 40000)) / 100.0
-    r = 255 if t <= 66 else 329.698727446 * (t - 60) ** -0.1332047592
-    g = 99.4708025861 * np.log(t) - 161.1195681661 if t <= 66 else 288.1221695283 * (t - 60) ** -0.0755148492
-    b = 255 if t >= 66 else (0 if t <= 19 else 138.5177312231 * np.log(t - 10) - 305.0447927307)
-    rgb = tuple(float(np.clip(c, 0, 255)) / 255 for c in (r, g, b))
-    import colorsys                      # boost saturation: raw blackbody colours look washed out on white
-    h, sat, v = colorsys.rgb_to_hsv(*rgb)
-    return colorsys.hsv_to_rgb(h, min(1.0, sat * saturation), v)
+def _g(lam, mu, s1, s2):
+    return np.exp(-0.5 * ((lam - mu) / np.where(lam < mu, s1, s2)) ** 2)
+
+
+def teff_to_rgb(teff):
+    """Apparent colour (sRGB, 0-1) of a blackbody of temperature `teff` (K), as seen by the eye.
+
+    Planck spectrum x CIE 1931 colour-matching functions (Wyman et al. 2013 analytic fit)
+    -> XYZ -> linear sRGB; out-of-gamut values are desaturated toward white, then the colour is
+    scaled to max channel = 1 (brightness is not encoded) and gamma-encoded.
+    """
+    lam = np.linspace(380.0, 780.0, 401)                      # nm
+    l = lam * 1e-9
+    planck = 1.0 / (l**5 * (np.exp(1.4387769e-2 / (l * float(teff))) - 1.0))
+    xb = 1.056 * _g(lam, 599.8, 37.9, 31.0) + 0.362 * _g(lam, 442.0, 16.0, 26.7) - 0.065 * _g(lam, 501.1, 20.4, 26.2)
+    yb = 0.821 * _g(lam, 568.8, 46.9, 40.5) + 0.286 * _g(lam, 530.9, 16.3, 31.1)
+    zb = 1.217 * _g(lam, 437.0, 11.8, 36.0) + 0.681 * _g(lam, 459.0, 26.0, 13.8)
+    X, Y, Z = (np.trapezoid(planck * f, lam) for f in (xb, yb, zb))
+    rgb = np.array([[3.2406, -1.5372, -0.4986],
+                    [-0.9689, 1.8758, 0.0415],
+                    [0.0557, -0.2040, 1.0570]]) @ np.array([X, Y, Z])
+    rgb = rgb - min(rgb.min(), 0.0)                           # desaturate into gamut
+    rgb = rgb / rgb.max()
+    enc = np.where(rgb <= 0.0031308, 12.92 * rgb, 1.055 * rgb ** (1 / 2.4) - 0.055)
+    return tuple(float(c) for c in np.clip(enc, 0, 1))
+
+
+def teff_to_xy(teff):
+    """CIE 1931 chromaticity of a blackbody (for checking against tabulated Planckian locus)."""
+    lam = np.linspace(380.0, 780.0, 401); l = lam * 1e-9
+    planck = 1.0 / (l**5 * (np.exp(1.4387769e-2 / (l * float(teff))) - 1.0))
+    xb = 1.056 * _g(lam, 599.8, 37.9, 31.0) + 0.362 * _g(lam, 442.0, 16.0, 26.7) - 0.065 * _g(lam, 501.1, 20.4, 26.2)
+    yb = 0.821 * _g(lam, 568.8, 46.9, 40.5) + 0.286 * _g(lam, 530.9, 16.3, 31.1)
+    zb = 1.217 * _g(lam, 437.0, 11.8, 36.0) + 0.681 * _g(lam, 459.0, 26.0, 13.8)
+    X, Y, Z = (np.trapezoid(planck * f, lam) for f in (xb, yb, zb))
+    return X / (X + Y + Z), Y / (X + Y + Z)
