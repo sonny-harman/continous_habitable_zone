@@ -48,7 +48,9 @@ Star colours are the blackbody colour seen by the eye (Planck spectrum × CIE 19
     python hz_diagram.py --bands optimistic-2014 conservative-2014  # Kopparapu 2014 (1 Earth mass)
     python hz_diagram.py --bands k14_runaway_greenhouse_0p1Me:k14_maximum_greenhouse:"0.1 M_earth"
 Presets: conservative, optimistic, moist, conservative-2014, optimistic-2014, yang-rapid, yang-slow,
-k16-lowmet, k16-highmet. A custom band is
+k16-lowmet, k16-highmet,
+selsis-empirical, selsis-cloudless, selsis-50cloud, r17-h2-{1,5,10,20,30,50}, r18-ch4-{10ppm,1pct,0p1co2},
+r18-classical, r18-empirical. When several bands are plotted together each gets its own colour. A custom band is
 `inner_key:outer_key[:label]` with any two keys from `--list-limits` (inner = the higher-flux edge).
 The 3-D inner edges (Yang 2014, Kopparapu 2016) give no outer edge, so the presets pair them with
 Kopparapu 2013's maximum-greenhouse limit, as those papers do. Yang 2014 is a quadratic fit normalised to
@@ -56,5 +58,9 @@ Kopparapu 2013's maximum-greenhouse limit, as those papers do. Yang 2014 is a qu
 no range). Kopparapu 2016 is the tabulated inner edge for synchronously rotating planets for
 [Fe/H] = −0.5 and +0.3 stars, 3200–4500 K (raw files in `hzplot/data/raw/`). Fits are drawn up to 100 K past
 their validity range, tables not at all.
+Selsis et al. 2007 gives distance formulas (3700–7200 K) with cloud-cover variants; they are converted to
+flux (S = 1/l²). Ramirez & Kaltenegger 2017 (volcanic H₂, 1–50 %) and 2018 (CH₄ outer edges and revised classical/
+empirical limits) are Kopparapu-style quartics valid for 2600–10 000 K. Note R&K 2018's revised early-Mars
+fit falls progressively below Kopparapu's at the cool end (−30 % at 2600 K): this is in the published table.
 Kopparapu 2014 supersedes the 2013 fits (corrected H2O absorption); its runaway-greenhouse limit depends on
 planet mass (0.1, 1, 5 M_earth). `pytest tests` checks every limit against the solar-case value in its paper.

@@ -485,6 +485,802 @@
     ]
    ],
    "note": "3-D GCM inner edge for synchronously rotating planets, [Fe/H]=+0.3 stars; flux in Earth units. Tabulated values supplied by the user from the authors' data (hzplot/data/raw/Kopparapu2016_highmet.dat); consistent with Fig. 8a of the paper. Inner edge only: pair with an outer limit (e.g. k13_maximum_greenhouse)."
+  },
+  {
+   "key": "selsis07_inner_recent_venus",
+   "label": "Inner: recent Venus (empirical)",
+   "group": "Selsis et al. 2007",
+   "citation": "Selsis et al. 2007, A&A 476, 1373 (Eqs. 2-3, Table 2)",
+   "doi": "10.1051/0004-6361:20078091",
+   "kind": "distance_quadratic",
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "l0": 0.72,
+    "a": 2.7619e-05,
+    "b": 3.8095e-09,
+    "t_ref": 5700.0
+   },
+   "note": "Paper gives distances l(Teff) = (L/Lsun)^0.5 * (l0 - a*T - b*T^2), T = Teff-5700 K, valid 3700-7200 K; converted to S_eff = 1/l^2. The Teff term was derived for cloud-free atmospheres only (paper's caveat); with clouds it may not be valid.",
+   "check": {
+    "teff": 5700,
+    "lum": 1.0,
+    "distance_au": 0.72,
+    "tol": 1e-06,
+    "note": "l0 as listed in the paper's Table 2 (checks the formula implementation)"
+   }
+  },
+  {
+   "key": "selsis07_inner_runaway_0cloud",
+   "label": "Inner: runaway greenhouse, 0% clouds",
+   "group": "Selsis et al. 2007",
+   "citation": "Selsis et al. 2007, A&A 476, 1373 (Eqs. 2-3, Table 2)",
+   "doi": "10.1051/0004-6361:20078091",
+   "kind": "distance_quadratic",
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "l0": 0.84,
+    "a": 2.7619e-05,
+    "b": 3.8095e-09,
+    "t_ref": 5700.0
+   },
+   "note": "Paper gives distances l(Teff) = (L/Lsun)^0.5 * (l0 - a*T - b*T^2), T = Teff-5700 K, valid 3700-7200 K; converted to S_eff = 1/l^2. The Teff term was derived for cloud-free atmospheres only (paper's caveat); with clouds it may not be valid.",
+   "check": {
+    "teff": 5700,
+    "lum": 1.0,
+    "distance_au": 0.84,
+    "tol": 1e-06,
+    "note": "l0 as listed in the paper's Table 2 (checks the formula implementation)"
+   }
+  },
+  {
+   "key": "selsis07_inner_373K_0cloud",
+   "label": "Inner: Ts = 373 K, 0% clouds",
+   "group": "Selsis et al. 2007",
+   "citation": "Selsis et al. 2007, A&A 476, 1373 (Eqs. 2-3, Table 2)",
+   "doi": "10.1051/0004-6361:20078091",
+   "kind": "distance_quadratic",
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "l0": 0.95,
+    "a": 2.7619e-05,
+    "b": 3.8095e-09,
+    "t_ref": 5700.0
+   },
+   "note": "Paper gives distances l(Teff) = (L/Lsun)^0.5 * (l0 - a*T - b*T^2), T = Teff-5700 K, valid 3700-7200 K; converted to S_eff = 1/l^2. The Teff term was derived for cloud-free atmospheres only (paper's caveat); with clouds it may not be valid.",
+   "check": {
+    "teff": 5700,
+    "lum": 1.0,
+    "distance_au": 0.95,
+    "tol": 1e-06,
+    "note": "l0 as listed in the paper's Table 2 (checks the formula implementation)"
+   }
+  },
+  {
+   "key": "selsis07_inner_runaway_50cloud",
+   "label": "Inner: runaway greenhouse, 50% clouds",
+   "group": "Selsis et al. 2007",
+   "citation": "Selsis et al. 2007, A&A 476, 1373 (Eqs. 2-3, Table 2)",
+   "doi": "10.1051/0004-6361:20078091",
+   "kind": "distance_quadratic",
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "l0": 0.68,
+    "a": 2.7619e-05,
+    "b": 3.8095e-09,
+    "t_ref": 5700.0
+   },
+   "note": "Paper gives distances l(Teff) = (L/Lsun)^0.5 * (l0 - a*T - b*T^2), T = Teff-5700 K, valid 3700-7200 K; converted to S_eff = 1/l^2. The Teff term was derived for cloud-free atmospheres only (paper's caveat); with clouds it may not be valid.",
+   "check": {
+    "teff": 5700,
+    "lum": 1.0,
+    "distance_au": 0.68,
+    "tol": 1e-06,
+    "note": "l0 as listed in the paper's Table 2 (checks the formula implementation)"
+   }
+  },
+  {
+   "key": "selsis07_inner_373K_50cloud",
+   "label": "Inner: Ts = 373 K, 50% clouds",
+   "group": "Selsis et al. 2007",
+   "citation": "Selsis et al. 2007, A&A 476, 1373 (Eqs. 2-3, Table 2)",
+   "doi": "10.1051/0004-6361:20078091",
+   "kind": "distance_quadratic",
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "l0": 0.76,
+    "a": 2.7619e-05,
+    "b": 3.8095e-09,
+    "t_ref": 5700.0
+   },
+   "note": "Paper gives distances l(Teff) = (L/Lsun)^0.5 * (l0 - a*T - b*T^2), T = Teff-5700 K, valid 3700-7200 K; converted to S_eff = 1/l^2. The Teff term was derived for cloud-free atmospheres only (paper's caveat); with clouds it may not be valid.",
+   "check": {
+    "teff": 5700,
+    "lum": 1.0,
+    "distance_au": 0.76,
+    "tol": 1e-06,
+    "note": "l0 as listed in the paper's Table 2 (checks the formula implementation)"
+   }
+  },
+  {
+   "key": "selsis07_inner_runaway_100cloud",
+   "label": "Inner: runaway greenhouse, 100% clouds",
+   "group": "Selsis et al. 2007",
+   "citation": "Selsis et al. 2007, A&A 476, 1373 (Eqs. 2-3, Table 2)",
+   "doi": "10.1051/0004-6361:20078091",
+   "kind": "distance_quadratic",
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "l0": 0.46,
+    "a": 2.7619e-05,
+    "b": 3.8095e-09,
+    "t_ref": 5700.0
+   },
+   "note": "Paper gives distances l(Teff) = (L/Lsun)^0.5 * (l0 - a*T - b*T^2), T = Teff-5700 K, valid 3700-7200 K; converted to S_eff = 1/l^2. The Teff term was derived for cloud-free atmospheres only (paper's caveat); with clouds it may not be valid.",
+   "check": {
+    "teff": 5700,
+    "lum": 1.0,
+    "distance_au": 0.46,
+    "tol": 1e-06,
+    "note": "l0 as listed in the paper's Table 2 (checks the formula implementation)"
+   }
+  },
+  {
+   "key": "selsis07_inner_373K_100cloud",
+   "label": "Inner: Ts = 373 K, 100% clouds",
+   "group": "Selsis et al. 2007",
+   "citation": "Selsis et al. 2007, A&A 476, 1373 (Eqs. 2-3, Table 2)",
+   "doi": "10.1051/0004-6361:20078091",
+   "kind": "distance_quadratic",
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "l0": 0.51,
+    "a": 2.7619e-05,
+    "b": 3.8095e-09,
+    "t_ref": 5700.0
+   },
+   "note": "Paper gives distances l(Teff) = (L/Lsun)^0.5 * (l0 - a*T - b*T^2), T = Teff-5700 K, valid 3700-7200 K; converted to S_eff = 1/l^2. The Teff term was derived for cloud-free atmospheres only (paper's caveat); with clouds it may not be valid.",
+   "check": {
+    "teff": 5700,
+    "lum": 1.0,
+    "distance_au": 0.51,
+    "tol": 1e-06,
+    "note": "l0 as listed in the paper's Table 2 (checks the formula implementation)"
+   }
+  },
+  {
+   "key": "selsis07_outer_early_mars",
+   "label": "Outer: early Mars (empirical)",
+   "group": "Selsis et al. 2007",
+   "citation": "Selsis et al. 2007, A&A 476, 1373 (Eqs. 2-3, Table 2)",
+   "doi": "10.1051/0004-6361:20078091",
+   "kind": "distance_quadratic",
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "l0": 1.77,
+    "a": 0.00013786,
+    "b": 1.4286e-09,
+    "t_ref": 5700.0
+   },
+   "note": "Paper gives distances l(Teff) = (L/Lsun)^0.5 * (l0 - a*T - b*T^2), T = Teff-5700 K, valid 3700-7200 K; converted to S_eff = 1/l^2. The Teff term was derived for cloud-free atmospheres only (paper's caveat); with clouds it may not be valid.",
+   "check": {
+    "teff": 5700,
+    "lum": 1.0,
+    "distance_au": 1.77,
+    "tol": 1e-06,
+    "note": "l0 as listed in the paper's Table 2 (checks the formula implementation)"
+   }
+  },
+  {
+   "key": "selsis07_outer_0cloud",
+   "label": "Outer: maximum greenhouse, 0% clouds",
+   "group": "Selsis et al. 2007",
+   "citation": "Selsis et al. 2007, A&A 476, 1373 (Eqs. 2-3, Table 2)",
+   "doi": "10.1051/0004-6361:20078091",
+   "kind": "distance_quadratic",
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "l0": 1.67,
+    "a": 0.00013786,
+    "b": 1.4286e-09,
+    "t_ref": 5700.0
+   },
+   "note": "Paper gives distances l(Teff) = (L/Lsun)^0.5 * (l0 - a*T - b*T^2), T = Teff-5700 K, valid 3700-7200 K; converted to S_eff = 1/l^2. The Teff term was derived for cloud-free atmospheres only (paper's caveat); with clouds it may not be valid.",
+   "check": {
+    "teff": 5700,
+    "lum": 1.0,
+    "distance_au": 1.67,
+    "tol": 1e-06,
+    "note": "l0 as listed in the paper's Table 2 (checks the formula implementation)"
+   }
+  },
+  {
+   "key": "selsis07_outer_50cloud",
+   "label": "Outer: 50% clouds",
+   "group": "Selsis et al. 2007",
+   "citation": "Selsis et al. 2007, A&A 476, 1373 (Eqs. 2-3, Table 2)",
+   "doi": "10.1051/0004-6361:20078091",
+   "kind": "distance_quadratic",
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "l0": 1.95,
+    "a": 0.00013786,
+    "b": 1.4286e-09,
+    "t_ref": 5700.0
+   },
+   "note": "Paper gives distances l(Teff) = (L/Lsun)^0.5 * (l0 - a*T - b*T^2), T = Teff-5700 K, valid 3700-7200 K; converted to S_eff = 1/l^2. The Teff term was derived for cloud-free atmospheres only (paper's caveat); with clouds it may not be valid.",
+   "check": {
+    "teff": 5700,
+    "lum": 1.0,
+    "distance_au": 1.95,
+    "tol": 1e-06,
+    "note": "l0 as listed in the paper's Table 2 (checks the formula implementation)"
+   }
+  },
+  {
+   "key": "selsis07_outer_100cloud",
+   "label": "Outer: 100% clouds",
+   "group": "Selsis et al. 2007",
+   "citation": "Selsis et al. 2007, A&A 476, 1373 (Eqs. 2-3, Table 2)",
+   "doi": "10.1051/0004-6361:20078091",
+   "kind": "distance_quadratic",
+   "teff_range": [
+    3700,
+    7200
+   ],
+   "coeffs": {
+    "l0": 2.4,
+    "a": 0.00013786,
+    "b": 1.4286e-09,
+    "t_ref": 5700.0
+   },
+   "note": "Paper gives distances l(Teff) = (L/Lsun)^0.5 * (l0 - a*T - b*T^2), T = Teff-5700 K, valid 3700-7200 K; converted to S_eff = 1/l^2. The Teff term was derived for cloud-free atmospheres only (paper's caveat); with clouds it may not be valid.",
+   "check": {
+    "teff": 5700,
+    "lum": 1.0,
+    "distance_au": 2.4,
+    "tol": 1e-06,
+    "note": "l0 as listed in the paper's Table 2 (checks the formula implementation)"
+   }
+  },
+  {
+   "key": "r17_outer_h2_1pct",
+   "label": "Outer: volcanic H2, 1% H2",
+   "group": "Ramirez & Kaltenegger 2017 (volcanic H2)",
+   "citation": "Ramirez & Kaltenegger 2017, ApJL 837, L4 (Tables 1-2)",
+   "doi": "10.3847/2041-8213/aa60c8",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.3129,
+    "a": 4.6597e-05,
+    "b": 3.7621e-10,
+    "c": -9.332e-13,
+    "d": 9.4571e-17
+   },
+   "note": "1-D climate model, N2-CO2-H2O + volcanic H2 (percent of dry atmosphere). S_eff normalised to ~1360 W/m^2 per the paper (treated as Earth units here).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.788,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
+  },
+  {
+   "key": "r17_outer_h2_5pct",
+   "label": "Outer: volcanic H2, 5% H2",
+   "group": "Ramirez & Kaltenegger 2017 (volcanic H2)",
+   "citation": "Ramirez & Kaltenegger 2017, ApJL 837, L4 (Tables 1-2)",
+   "doi": "10.3847/2041-8213/aa60c8",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.2671,
+    "a": 3.4301e-05,
+    "b": 1.2999e-10,
+    "c": -6.6514e-13,
+    "d": 6.3759e-17
+   },
+   "note": "1-D climate model, N2-CO2-H2O + volcanic H2 (percent of dry atmosphere). S_eff normalised to ~1360 W/m^2 per the paper (treated as Earth units here).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.94,
+    "tol": 0.01,
+    "note": "outer-edge solar distance quoted in the paper's text"
+   }
+  },
+  {
+   "key": "r17_outer_h2_10pct",
+   "label": "Outer: volcanic H2, 10% H2",
+   "group": "Ramirez & Kaltenegger 2017 (volcanic H2)",
+   "citation": "Ramirez & Kaltenegger 2017, ApJL 837, L4 (Tables 1-2)",
+   "doi": "10.3847/2041-8213/aa60c8",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.2452,
+    "a": 2.9373e-05,
+    "b": 2.3132e-10,
+    "c": -5.1625e-13,
+    "d": 4.9119e-17
+   },
+   "note": "1-D climate model, N2-CO2-H2O + volcanic H2 (percent of dry atmosphere). S_eff normalised to ~1360 W/m^2 per the paper (treated as Earth units here).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 2.019,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
+  },
+  {
+   "key": "r17_outer_h2_20pct",
+   "label": "Outer: volcanic H2, 20% H2",
+   "group": "Ramirez & Kaltenegger 2017 (volcanic H2)",
+   "citation": "Ramirez & Kaltenegger 2017, ApJL 837, L4 (Tables 1-2)",
+   "doi": "10.3847/2041-8213/aa60c8",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.2271,
+    "a": 2.5976e-05,
+    "b": -1.0703e-09,
+    "c": -6.863e-13,
+    "d": 1.1099e-16
+   },
+   "note": "1-D climate model, N2-CO2-H2O + volcanic H2 (percent of dry atmosphere). S_eff normalised to ~1360 W/m^2 per the paper (treated as Earth units here).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 2.098,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
+  },
+  {
+   "key": "r17_outer_h2_30pct",
+   "label": "Outer: volcanic H2, 30% H2",
+   "group": "Ramirez & Kaltenegger 2017 (volcanic H2)",
+   "citation": "Ramirez & Kaltenegger 2017, ApJL 837, L4 (Tables 1-2)",
+   "doi": "10.3847/2041-8213/aa60c8",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.2009,
+    "a": 1.7821e-05,
+    "b": -6.9474e-11,
+    "c": -3.186e-13,
+    "d": 3.3181e-17
+   },
+   "note": "1-D climate model, N2-CO2-H2O + volcanic H2 (percent of dry atmosphere). S_eff normalised to ~1360 W/m^2 per the paper (treated as Earth units here).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 2.23,
+    "tol": 0.01,
+    "note": "outer-edge solar distance quoted in the paper's text"
+   }
+  },
+  {
+   "key": "r17_outer_h2_50pct",
+   "label": "Outer: volcanic H2, 50% H2",
+   "group": "Ramirez & Kaltenegger 2017 (volcanic H2)",
+   "citation": "Ramirez & Kaltenegger 2017, ApJL 837, L4 (Tables 1-2)",
+   "doi": "10.3847/2041-8213/aa60c8",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.1723,
+    "a": 1.4029e-05,
+    "b": -3.2318e-10,
+    "c": -2.8689e-13,
+    "d": 4.2926e-17
+   },
+   "note": "1-D climate model, N2-CO2-H2O + volcanic H2 (percent of dry atmosphere). S_eff normalised to ~1360 W/m^2 per the paper (treated as Earth units here).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 2.4,
+    "tol": 0.01,
+    "note": "outer-edge solar distance quoted in the paper's text"
+   }
+  },
+  {
+   "key": "r17_inner_h2_1pct",
+   "label": "Inner: volcanic H2, 1% H2",
+   "group": "Ramirez & Kaltenegger 2017 (volcanic H2)",
+   "citation": "Ramirez & Kaltenegger 2017, ApJL 837, L4 (Tables 1-2)",
+   "doi": "10.3847/2041-8213/aa60c8",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.9975,
+    "a": 0.00010708,
+    "b": 8.5594e-09,
+    "c": -2.36e-12,
+    "d": 1.2683e-16
+   },
+   "note": "1-D climate model, N2-CO2-H2O + volcanic H2 (percent of dry atmosphere). S_eff normalised to ~1360 W/m^2 per the paper (treated as Earth units here).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.001,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
+  },
+  {
+   "key": "r17_inner_h2_5pct",
+   "label": "Inner: volcanic H2, 5% H2",
+   "group": "Ramirez & Kaltenegger 2017 (volcanic H2)",
+   "citation": "Ramirez & Kaltenegger 2017, ApJL 837, L4 (Tables 1-2)",
+   "doi": "10.3847/2041-8213/aa60c8",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.9946,
+    "a": 0.00010644,
+    "b": 7.4458e-09,
+    "c": -2.4365e-12,
+    "d": 2.0284e-16
+   },
+   "note": "1-D climate model, N2-CO2-H2O + volcanic H2 (percent of dry atmosphere). S_eff normalised to ~1360 W/m^2 per the paper (treated as Earth units here).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.003,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
+  },
+  {
+   "key": "r17_inner_h2_10pct",
+   "label": "Inner: volcanic H2, 10% H2",
+   "group": "Ramirez & Kaltenegger 2017 (volcanic H2)",
+   "citation": "Ramirez & Kaltenegger 2017, ApJL 837, L4 (Tables 1-2)",
+   "doi": "10.3847/2041-8213/aa60c8",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.9884,
+    "a": 0.00010613,
+    "b": 8.4633e-09,
+    "c": -2.3376e-12,
+    "d": 1.2619e-16
+   },
+   "note": "1-D climate model, N2-CO2-H2O + volcanic H2 (percent of dry atmosphere). S_eff normalised to ~1360 W/m^2 per the paper (treated as Earth units here).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.006,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
+  },
+  {
+   "key": "r17_inner_h2_20pct",
+   "label": "Inner: volcanic H2, 20% H2",
+   "group": "Ramirez & Kaltenegger 2017 (volcanic H2)",
+   "citation": "Ramirez & Kaltenegger 2017, ApJL 837, L4 (Tables 1-2)",
+   "doi": "10.3847/2041-8213/aa60c8",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.9775,
+    "a": 0.00010501,
+    "b": 8.3633e-09,
+    "c": -2.3106e-12,
+    "d": 1.2447e-16
+   },
+   "note": "1-D climate model, N2-CO2-H2O + volcanic H2 (percent of dry atmosphere). S_eff normalised to ~1360 W/m^2 per the paper (treated as Earth units here).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.011,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
+  },
+  {
+   "key": "r17_inner_h2_30pct",
+   "label": "Inner: volcanic H2, 30% H2",
+   "group": "Ramirez & Kaltenegger 2017 (volcanic H2)",
+   "citation": "Ramirez & Kaltenegger 2017, ApJL 837, L4 (Tables 1-2)",
+   "doi": "10.3847/2041-8213/aa60c8",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.9655,
+    "a": 0.00010383,
+    "b": 8.2456e-09,
+    "c": -2.2837e-12,
+    "d": 1.2364e-16
+   },
+   "note": "1-D climate model, N2-CO2-H2O + volcanic H2 (percent of dry atmosphere). S_eff normalised to ~1360 W/m^2 per the paper (treated as Earth units here).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.018,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
+  },
+  {
+   "key": "r17_inner_h2_50pct",
+   "label": "Inner: volcanic H2, 50% H2",
+   "group": "Ramirez & Kaltenegger 2017 (volcanic H2)",
+   "citation": "Ramirez & Kaltenegger 2017, ApJL 837, L4 (Tables 1-2)",
+   "doi": "10.3847/2041-8213/aa60c8",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.9377,
+    "a": 0.00010123,
+    "b": 7.9833e-09,
+    "c": -2.2204e-12,
+    "d": 1.2098e-16
+   },
+   "note": "1-D climate model, N2-CO2-H2O + volcanic H2 (percent of dry atmosphere). S_eff normalised to ~1360 W/m^2 per the paper (treated as Earth units here).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.033,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
+  },
+  {
+   "key": "r18_outer_ch4_10ppm",
+   "label": "Outer: N2-CO2-H2O + 10 ppm CH4",
+   "group": "Ramirez & Kaltenegger 2018 (methane)",
+   "citation": "Ramirez & Kaltenegger 2018, ApJ 858, 72 (Tables 1-2)",
+   "doi": "10.3847/1538-4357/aab8fd",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.3541,
+    "a": 5.5923e-05,
+    "b": 1.8197e-09,
+    "c": -1.0257e-12,
+    "d": 2.0424e-17
+   },
+   "note": "1-D climate model; valid 2600-10000 K (A3 to M8).",
+   "check": {
+    "teff": 10000,
+    "seff": 0.552,
+    "tol": 0.005,
+    "note": "S_eff for the hottest sample star (10,000 K) quoted in the paper's text"
+   }
+  },
+  {
+   "key": "r18_outer_ch4_1pct",
+   "label": "Outer: N2-CO2-H2O + 1% CH4",
+   "group": "Ramirez & Kaltenegger 2018 (methane)",
+   "citation": "Ramirez & Kaltenegger 2018, ApJ 858, 72 (Tables 1-2)",
+   "doi": "10.3847/1538-4357/aab8fd",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.3248,
+    "a": 3.4781e-05,
+    "b": 3.2218e-09,
+    "c": -1.2967e-12,
+    "d": 1.2453e-16
+   },
+   "note": "1-D climate model; valid 2600-10000 K (A3 to M8).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.755,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
+  },
+  {
+   "key": "r18_outer_ch4_0p1co2",
+   "label": "Outer: N2-CO2-H2O + CH4 (CH4/CO2 = 0.1)",
+   "group": "Ramirez & Kaltenegger 2018 (methane)",
+   "citation": "Ramirez & Kaltenegger 2018, ApJ 858, 72 (Tables 1-2)",
+   "doi": "10.3847/1538-4357/aab8fd",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.305,
+    "a": 2.216e-05,
+    "b": 4.1913e-09,
+    "c": -1.3177e-12,
+    "d": 1.1796e-16
+   },
+   "note": "1-D climate model; valid 2600-10000 K (A3 to M8).",
+   "check": {
+    "teff": 10000,
+    "seff": 0.412,
+    "tol": 0.005,
+    "note": "S_eff for the hottest sample star (10,000 K) quoted in the paper's text"
+   }
+  },
+  {
+   "key": "r18_recent_venus",
+   "label": "Inner: recent Venus (empirical, revised)",
+   "group": "Ramirez & Kaltenegger 2018 (methane)",
+   "citation": "Ramirez & Kaltenegger 2018, ApJ 858, 72 (Tables 1-2)",
+   "doi": "10.3847/1538-4357/aab8fd",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 1.768,
+    "a": 0.00013151,
+    "b": 5.8695e-10,
+    "c": -2.8895e-12,
+    "d": 3.2174e-16
+   },
+   "note": "1-D climate model; valid 2600-10000 K (A3 to M8).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 0.752,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
+  },
+  {
+   "key": "r18_leconte_inner",
+   "label": "Inner: Leconte et al. 2013 runaway (revised)",
+   "group": "Ramirez & Kaltenegger 2018 (methane)",
+   "citation": "Ramirez & Kaltenegger 2018, ApJ 858, 72 (Tables 1-2)",
+   "doi": "10.3847/1538-4357/aab8fd",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 1.105,
+    "a": 0.00011921,
+    "b": 9.5932e-09,
+    "c": -2.6189e-12,
+    "d": 1.371e-16
+   },
+   "note": "1-D climate model; valid 2600-10000 K (A3 to M8).",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 0.951,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
+  },
+  {
+   "key": "r18_max_greenhouse",
+   "label": "Outer: CO2 maximum greenhouse (revised)",
+   "group": "Ramirez & Kaltenegger 2018 (methane)",
+   "citation": "Ramirez & Kaltenegger 2018, ApJ 858, 72 (Tables 1-2)",
+   "doi": "10.3847/1538-4357/aab8fd",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.3587,
+    "a": 5.8087e-05,
+    "b": 1.5393e-09,
+    "c": -8.3547e-13,
+    "d": 1.0319e-16
+   },
+   "note": "1-D climate model; valid 2600-10000 K (A3 to M8).",
+   "check": {
+    "teff": 10000,
+    "seff": 0.598,
+    "tol": 0.005,
+    "note": "S_eff for the hottest sample star (10,000 K) quoted in the paper's text"
+   }
+  },
+  {
+   "key": "r18_early_mars",
+   "label": "Outer: early Mars (empirical, revised)",
+   "group": "Ramirez & Kaltenegger 2018 (methane)",
+   "citation": "Ramirez & Kaltenegger 2018, ApJ 858, 72 (Tables 1-2)",
+   "doi": "10.3847/1538-4357/aab8fd",
+   "kind": "polynomial",
+   "teff_range": [
+    2600,
+    10000
+   ],
+   "coeffs": {
+    "s0": 0.3246,
+    "a": 5.213e-05,
+    "b": 4.5245e-10,
+    "c": 1.0223e-12,
+    "d": 9.6376e-17
+   },
+   "note": "1-D climate model; valid 2600-10000 K (A3 to M8). Below ~4500 K this fit gives progressively lower fluxes than Kopparapu 2013/2014 (about 30% lower at 2600 K); coefficients verified against the paper's Table 2, so this is a property of the published fit.",
+   "check": {
+    "teff": 5780,
+    "lum": 1.0,
+    "distance_au": 1.755,
+    "tol": 0.002,
+    "note": "solar distance implied by the paper's Seff(Sun)"
+   }
   }
  ]
 }

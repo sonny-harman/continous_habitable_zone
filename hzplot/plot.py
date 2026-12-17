@@ -49,7 +49,24 @@ PRESETS = {
                         "Synchronous rotator, [Fe/H] = +0.3 (Kopparapu+16 inner, +13 outer)",
                         "#1f5fa8", 0.65, dark_color="#2f7be0", dark_alpha=0.85),
 }
-_CYCLE = ["#2ec4b6", "#c77dff", "#ffb703", "#ff7096"]     # colours for custom bands
+_BLUE = dict(color="#1f5fa8", alpha=0.65, dark_color="#2f7be0", dark_alpha=0.85)
+PRESETS["selsis-empirical"] = Band("selsis07_inner_recent_venus", "selsis07_outer_early_mars",
+                                   "Empirical HZ (Selsis+07: recent Venus - early Mars)", **_BLUE)
+PRESETS["selsis-cloudless"] = Band("selsis07_inner_runaway_0cloud", "selsis07_outer_0cloud",
+                                   "Cloudless HZ (Selsis+07)", **_BLUE)
+PRESETS["selsis-50cloud"] = Band("selsis07_inner_runaway_50cloud", "selsis07_outer_50cloud",
+                                 "50% clouds HZ (Selsis+07)", **_BLUE)
+for _f in (1, 5, 10, 20, 30, 50):
+    PRESETS[f"r17-h2-{_f}"] = Band(f"r17_inner_h2_{_f}pct", f"r17_outer_h2_{_f}pct",
+                                   f"Volcanic H2 HZ, {_f}% H2 (Ramirez & Kaltenegger 2017)", **_BLUE)
+for _k, _n in (("10ppm", "10 ppm CH4"), ("1pct", "1% CH4"), ("0p1co2", "CH4/CO2 = 0.1")):
+    PRESETS[f"r18-ch4-{_k}"] = Band("r18_leconte_inner", f"r18_outer_ch4_{_k}",
+                                    f"Methane HZ, {_n} (Ramirez & Kaltenegger 2018)", **_BLUE)
+PRESETS["r18-classical"] = Band("r18_leconte_inner", "r18_max_greenhouse",
+                                "Classical HZ (Ramirez & Kaltenegger 2018, revised)", **_BLUE)
+PRESETS["r18-empirical"] = Band("r18_recent_venus", "r18_early_mars",
+                                "Empirical HZ (Ramirez & Kaltenegger 2018, revised)", **_BLUE)
+_CYCLE = ["#2ec4b6", "#c77dff", "#ffb703", "#ff7096", "#9bde5a", "#ff8c42"]     # colours for custom/compared bands
 
 
 def make_band(inner: str, outer: str, label: str | None = None, color: str | None = None, alpha=0.4):
@@ -62,6 +79,18 @@ def make_band(inner: str, outer: str, label: str | None = None, color: str | Non
     label = label or f"{LIMITS[inner].label} – {LIMITS[outer].label}"
     c = color or _CYCLE[0]
     return Band(inner, outer, label, c, alpha, dark_color=c, dark_alpha=alpha)
+
+
+def parse_bands(specs):
+    """Parse a list of band specs. Several bands -> each gets its own colour so they can be compared,
+    except the nested conservative/optimistic pairs, which keep their blue shading."""
+    from dataclasses import replace
+    nested = [{"optimistic", "conservative"}, {"optimistic-2014", "conservative-2014"}]
+    bands = [parse_band(sp, i) for i, sp in enumerate(specs)]
+    if len(bands) > 1 and set(specs) not in nested:
+        bands = [replace(b, color=_CYCLE[i % len(_CYCLE)], alpha=0.4, dark_color=_CYCLE[i % len(_CYCLE)],
+                         dark_alpha=0.4) for i, b in enumerate(bands)]
+    return bands
 
 
 def parse_band(spec: str, index: int = 0) -> Band:
@@ -153,7 +182,7 @@ def _make_figure(cfg, ax=None):
         ax.fill_betweenx(teff, hz_flux(lo, teff), hz_flux(hi, teff),
                          color=(band.dark_color or band.color) if cfg.dark else band.color,
                          alpha=(band.dark_alpha or band.alpha) if cfg.dark else band.alpha, lw=0,
-                         label=f"{band.label} ({lo.label} – {hi.label})")
+                         label=band.label)
         if cfg.show_limit_lines:
             for lim in (lo, hi):
                 tl = np.linspace(max(t0, lim.teff_range[0] - _ext(lim, cfg)), min(t1, lim.teff_range[1] + _ext(lim, cfg)), 400)
@@ -185,7 +214,8 @@ def _make_figure(cfg, ax=None):
         ax.set_ylabel("Stellar effective temperature (K)")
     ax.set_title(cfg.title)
     if cfg.show_legend:
-        ax.legend(loc="upper left" if cfg.invert_x else "upper right", fontsize=8, framealpha=0.9)
+        band_leg = ax.legend(loc="upper left" if cfg.invert_x else "upper right", fontsize=8, framealpha=0.9)
+        ax.add_artist(band_leg)      # keep it when the planet-size legend is created next
 
     if cfg.show_size_legend:
         from matplotlib.lines import Line2D

@@ -8,7 +8,10 @@ CHECKED = [l for l in LIMITS.values() if l.check]
 @pytest.mark.parametrize("lim", CHECKED, ids=lambda l: l.key)
 def test_paper_solar_distance(lim):
     c = lim.check
-    assert float(hz_distance(lim, c["teff"], c["lum"])) == pytest.approx(c["distance_au"], abs=c["tol"])
+    if "seff" in c:
+        assert float(lim.seff(c["teff"])) == pytest.approx(c["seff"], abs=c["tol"])
+    else:
+        assert float(hz_distance(lim, c["teff"], c["lum"])) == pytest.approx(c["distance_au"], abs=c["tol"])
 
 
 @pytest.mark.parametrize("lim", list(LIMITS.values()), ids=lambda l: l.key)
@@ -53,3 +56,34 @@ def test_yang_rapid_inside_slow():
     import numpy as np
     t = np.linspace(3400, 6800, 50)
     assert (LIMITS["yang14_slow_rotator"].seff(t) > LIMITS["yang14_rapid_rotator"].seff(t)).all()
+
+
+def test_ramirez2018_classical_close_to_kopparapu2014():
+    """R&K 2018 revised the classical fits; they should stay within ~5% of K14 where both apply."""
+    import numpy as np
+    # Early Mars departs increasingly below ~4500 K in the published R&K 2018 fit (verified against Table 2)
+    for a, b, t0 in (("recent_venus", "recent_venus", 2600), ("max_greenhouse", "maximum_greenhouse", 2600),
+                     ("early_mars", "early_mars", 4500)):
+        t = np.linspace(t0, 7200, 60)
+        r = LIMITS["r18_" + a].seff(t) / LIMITS["k14_" + b].seff(t)
+        assert 0.93 < r.min() and r.max() < 1.07, (a, r.min(), r.max())
+
+
+def test_more_hydrogen_or_methane_pushes_outer_edge_out():
+    import numpy as np
+    t = np.linspace(2600, 7200, 40)
+    outer = [LIMITS[f"r17_outer_h2_{f}pct"].seff(t) for f in (1, 5, 10, 20, 30, 50)]
+    for lo, hi in zip(outer[1:], outer[:-1]):
+        assert (lo < hi).all()                       # more H2 -> lower flux -> larger distance
+    t = np.linspace(5000, 7200, 20)               # methane warms (lowers outer S) for stars hotter than ~5000 K
+    assert (LIMITS["r18_outer_ch4_0p1co2"].seff(t) < LIMITS["r18_max_greenhouse"].seff(t)).all()
+
+
+def test_selsis_cloud_cover_ordering():
+    """More cloud: inner edge moves in (higher flux allowed), outer edge moves out (lower flux)."""
+    import numpy as np
+    t = np.linspace(3700, 7200, 40)
+    i0, i50, i100 = (LIMITS[f"selsis07_inner_runaway_{c}cloud"].seff(t) for c in (0, 50, 100))
+    o0, o50, o100 = (LIMITS[f"selsis07_outer_{c}cloud"].seff(t) for c in ("0", "50", "100"))
+    assert (i0 < i50).all() and (i50 < i100).all()
+    assert (o0 > o50).all() and (o50 > o100).all()

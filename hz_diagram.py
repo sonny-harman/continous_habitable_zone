@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 from hzplot import PlotConfig, make_figure, load_planets
 from hzplot import LIMITS
-from hzplot.plot import PRESETS, parse_band
+from hzplot.plot import PRESETS, parse_bands
 
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("-o", "--out", default="hz_diagram.png")
@@ -48,7 +48,7 @@ if not a.no_archive:
     print(f"{len(found)} archive planets (R<{a.rmax} Re, {a.smin:g}-{a.smax:g} W/m^2); data in {a.archive_csv}")
     planets += found
 planets = [p for p in planets if p.name not in a.exclude]
-cfg = PlotConfig(bands=[parse_band(b, i) for i, b in enumerate(a.bands)],
+cfg = PlotConfig(bands=parse_bands(a.bands),
                  planets=planets, show_legend=a.legend, show_stars=not a.no_stars, label_archive=not a.no_archive_labels, pt_per_rearth=a.pt_per_rearth,
                  show_labels=not a.no_labels, show_limit_lines=a.lines,
                  log_x=not a.linear, flux_range=(a.xmin, a.xmax), invert_x=not a.no_invert, dark=not a.light)
