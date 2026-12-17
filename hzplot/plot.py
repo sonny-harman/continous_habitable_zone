@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import numpy as np
 import matplotlib.pyplot as plt
+import matplotlib.patheffects as pe
 from matplotlib.text import Text as _Text
 
 from .limits import LIMITS, hz_flux, S_EARTH
@@ -17,10 +18,14 @@ class Band:
     label: str
     color: str = "tab:blue"
     alpha: float = 0.35
+    dark_color: str | None = None   # used instead of color/alpha when PlotConfig.dark
+    dark_alpha: float | None = None
 
 
-CONSERVATIVE = Band("runaway_greenhouse", "maximum_greenhouse", "Conservative HZ", "#1f5fa8", 0.65)
-OPTIMISTIC = Band("recent_venus", "early_mars", "Optimistic HZ", "#8ec3ee", 0.55)
+CONSERVATIVE = Band("runaway_greenhouse", "maximum_greenhouse", "Conservative HZ", "#1f5fa8", 0.65,
+                    dark_color="#2f7be0", dark_alpha=0.85)
+OPTIMISTIC = Band("recent_venus", "early_mars", "Optimistic HZ", "#8ec3ee", 0.55,
+                  dark_color="#4fa8ff", dark_alpha=0.42)
 
 
 @dataclass
@@ -47,19 +52,34 @@ class PlotConfig:
     secondary_axis: str = "spt"            # "spt" | "mass" | None
     title: str = ""
     figsize: tuple = (11, 8)
-    dark: bool = False
+    dark: bool = True                      # dark background, white text
 
 
-def _planet_style(group):
-    return {"Solar System": dict(color="#1f77b4"),
-            "Exoplanet": dict(color="#d62728"),
-            "Archive": dict(color="#d62728")}.get(group, dict(color="k"))
+BG = "#0a0a12"      # dark-theme background (also the example-star panel)
+
+
+def _planet_style(group, dark=True):
+    solar, exo = ("#7be07f", "#ff5a4f") if dark else ("#1f77b4", "#d62728")
+    return {"Solar System": dict(color=solar), "Exoplanet": dict(color=exo),
+            "Archive": dict(color=exo)}.get(group, dict(color="w" if dark else "k"))
+
+
+def _rc(cfg):
+    if not cfg.dark:
+        return {}
+    w = "white"
+    return {"figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG,
+            "text.color": w, "axes.labelcolor": w, "axes.edgecolor": w,
+            "xtick.color": w, "ytick.color": w, "legend.facecolor": BG, "legend.edgecolor": "0.5"}
 
 
 def make_figure(cfg: PlotConfig | None = None, ax=None):
     cfg = cfg or PlotConfig()
-    if cfg.dark:
-        plt.style.use("dark_background")
+    with plt.rc_context(_rc(cfg)):      # theme applies to this figure only, no global side effects
+        return _make_figure(cfg, ax)
+
+
+def _make_figure(cfg, ax=None):
     if ax is None:
         fig = plt.figure(figsize=cfg.figsize, constrained_layout=True)
         if cfg.show_stars:
@@ -76,19 +96,20 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
     for band in cfg.bands:
         lo, hi = LIMITS[band.inner], LIMITS[band.outer]
         ax.fill_betweenx(teff, hz_flux(lo, teff), hz_flux(hi, teff),
-                         color=band.color, alpha=band.alpha, lw=0,
+                         color=(band.dark_color or band.color) if cfg.dark else band.color,
+                         alpha=(band.dark_alpha or band.alpha) if cfg.dark else band.alpha, lw=0,
                          label=f"{band.label} ({lo.label} – {hi.label})")
         if cfg.show_limit_lines:
             for lim in (lo, hi):
-                ax.plot(hz_flux(lim, teff), teff, color=band.color, lw=0.8)
+                ax.plot(hz_flux(lim, teff), teff, color=band.dark_color or band.color if cfg.dark else band.color, lw=0.8)
 
     planets = cfg.planets if cfg.planets is not None else load_planets()
     for p in planets:
-        st = _planet_style(p.group)
+        st = _planet_style(p.group, cfg.dark)
         # marker diameter (points) is proportional to planet radius: cfg.pt_per_rearth per Earth radius
         d = cfg.pt_per_rearth * (p.radius if p.radius else 1.0)
         ax.scatter(p.flux, p.teff, s=d**2, marker="o", color=st["color"], zorder=5,
-                   edgecolor="k", linewidth=0.5)
+                   edgecolor=BG if cfg.dark else "k", linewidth=0.6)
     pending = [p for p in planets if cfg.show_labels and (p.group != "Archive" or cfg.label_archive)]
 
     ax.set_xscale("log" if cfg.log_x else "linear")
@@ -112,7 +133,7 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
 
     if cfg.show_size_legend:
         from matplotlib.lines import Line2D
-        handles = [Line2D([], [], ls="", marker="o", color="0.55", markeredgecolor="k", markeredgewidth=0.5,
+        handles = [Line2D([], [], ls="", marker="o", color="0.7", markeredgecolor=BG if cfg.dark else "k", markeredgewidth=0.5,
                           markersize=cfg.pt_per_rearth * r, label=f"{r:g} R$_\\oplus$")
                    for r in cfg.size_legend_radii]
         leg = ax.legend(handles=handles, title="Planet radius", loc="upper right", fontsize=8,
@@ -161,7 +182,9 @@ def _place_labels(fig, ax, planets, to_label, cfg):
         r0 = cfg.pt_per_rearth * (p.radius or 1.0) / 2
         t = ax.annotate(p.name, (p.flux, p.teff), fontsize=7, zorder=6, ha="center", va="center",
                         textcoords="offset points", xytext=(0, 0),
-                        arrowprops=dict(arrowstyle="-", lw=0.4, color="0.35", shrinkA=0, shrinkB=r0))
+                        arrowprops=dict(arrowstyle="-", lw=0.5, color="0.7" if cfg.dark else "0.35", shrinkA=0, shrinkB=r0))
+        if cfg.dark:                       # dark halo keeps white labels legible over the bands
+            t.set_path_effects([pe.withStroke(linewidth=2, foreground=BG)])
         ext = _Text.get_window_extent(t, rend)       # size only (position-independent)
         w, h = ext.width * 1.04, ext.height * 1.12
         best = None
@@ -201,7 +224,7 @@ def _draw_stars(ax_star, cfg):
         ax_star.annotate(f"{spt}\n{r:.2g} R$_\\odot$", (0, teff),
                          xytext=(0, -half - 3 if below else half + 3), textcoords="offset points",
                          ha="center", va="top" if below else "bottom", fontsize=6.5, color="0.9")
-    ax_star.set_facecolor("#0a0a12")      # dark "sky" so near-white stars show their true colour
+    ax_star.set_facecolor(BG)      # dark "sky" so near-white stars show their true colour
     ax_star.set_xlim(-1, 1)
     ax_star.set_xticks([])
     ax_star.tick_params(axis="y", left=False, labelleft=False)

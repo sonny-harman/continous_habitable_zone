@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CLI:  python hz_diagram.py -o hz.png [--no-labels] [--lines] [--dark] [--bands conservative optimistic]
+"""CLI:  python hz_diagram.py -o hz.png [--no-labels] [--lines] [--light] [--bands conservative optimistic]
         [--no-archive] [--no-archive-labels] [--offline] [--xmin 0.19 --xmax 2.1 (S/S_earth)] [--no-invert] [--linear]"""
 import argparse
 import matplotlib
@@ -16,7 +16,7 @@ ap.add_argument("--planets", nargs="+", default=None, help="planet names to incl
 ap.add_argument("--no-labels", action="store_true")
 ap.add_argument("--lines", action="store_true", help="draw each limit as a line")
 ap.add_argument("--linear", action="store_true")
-ap.add_argument("--dark", action="store_true")
+ap.add_argument("--light", action="store_true", help="light theme (default is dark)")
 ap.add_argument("--xmin", type=float, default=0.19)
 ap.add_argument("--xmax", type=float, default=2.1)
 ap.add_argument("--no-invert", action="store_true", help="high flux on the right")
@@ -44,7 +44,7 @@ planets = [p for p in planets if p.name not in a.exclude]
 cfg = PlotConfig(bands=[{"optimistic": OPTIMISTIC, "conservative": CONSERVATIVE}[b] for b in a.bands],
                  planets=planets, show_legend=a.legend, show_stars=not a.no_stars, label_archive=not a.no_archive_labels, pt_per_rearth=a.pt_per_rearth,
                  show_labels=not a.no_labels, show_limit_lines=a.lines,
-                 log_x=not a.linear, flux_range=(a.xmin, a.xmax), invert_x=not a.no_invert, dark=a.dark)
+                 log_x=not a.linear, flux_range=(a.xmin, a.xmax), invert_x=not a.no_invert, dark=not a.light)
 fig, _ = make_figure(cfg)
 fig.savefig(a.out, dpi=a.dpi)
 print("wrote", a.out)
