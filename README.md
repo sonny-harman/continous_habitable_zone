@@ -104,3 +104,37 @@ Not included: Pierrehumbert & Gaidos 2011 (H₂ greenhouse out to ~10 AU around 
 dwarf, i.e. ~0.01 S⊕ and pressure dependent; far outside this diagram's flux range), the Wolf & Toon 2013 Archean paper (no
 habitable-zone limits), and Hart's mass-dependent table (its distances depend on stellar age, so converting them to flux
 for other stars is a modelling choice I haven't made).
+
+
+## Web portal
+
+`webapp/` is a small Flask app that serves the controls and renders each plot with the same `make_figure` the script uses,
+so the web figure is exactly what `hz_diagram.py` draws.
+
+```
+pip install -r requirements-web.txt
+python webapp/app.py            # http://127.0.0.1:8000   (PORT and HOST environment variables change this)
+gunicorn --workers 2 --timeout 90 webapp.app:app      # production; a Dockerfile is included
+```
+
+**What a visitor can change:** the bands (any preset, or a custom band from any two of the ~75 limits, with a legend label);
+the single-value markers (sets such as Wolf & Toon, Abe et al., Way et al., or individual limits); which Solar System
+planets are drawn; the NASA Exoplanet Archive cuts (maximum radius, minimum and maximum instellation, an exclusion list);
+marker size, labels and the planet-size key; the temperature and instellation ranges, log or linear and flipped axes, the
+W/m² and spectral-type axes; the theme, the example-star panel, a title and the figure size; and how far fits extend past
+their validity range. Reset, **Copy link** and **PNG** (300 dpi) / **SVG** downloads are in the header. The page keeps its
+whole state in the URL hash, so a copied link reproduces the plot, and it lists the references for whatever is shown.
+
+**How it works:** the browser builds a query string and loads `/plot.png?...` (or `/plot.svg`); `/api/options` supplies the
+limits, presets and ranges the controls are built from, so new limits added to `limits.json` appear in the drop-downs with
+no front-end change. The server validates every parameter (unknown limits, flipped bands, bad ranges give a 400 with a
+message the page shows), clamps numeric values, renders under a lock (matplotlib is not thread-safe) and caches the last 64
+plots. Labels are placed by a greedy search whose cost grows steeply with planet count, so above 60 planets in view the
+archive labels switch off and the page says so.
+
+**Archive data:** the portal reads `webapp/data/archive_wide.csv` (422 planets with R < 4 Earth radii and 40–8000 W/m²,
+pulled 2026-12-17) instead of querying the archive on every visit. Refresh it with `python webapp/refresh_archive.py`.
+
+**Before exposing it publicly:** there is no rate limiting or authentication. Put it behind a reverse proxy or platform
+limits; one uncached render takes about 1–6 s of a worker. The server sends a strict Content-Security-Policy and only
+serves what the registry allows, but it has not had a security review.

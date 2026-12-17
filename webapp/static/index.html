@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habitable zone diagram</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Habitable zone diagram</h1>
+  <span class="sub">stellar temperature vs. instellation, with limits from the literature</span>
+  <span class="spacer"></span>
+  <button id="reset" type="button" title="Restore the default plot">Reset</button>
+  <button id="copylink" type="button" title="Copy a link to this exact plot">Copy link</button>
+  <a id="dl-png" class="btn" href="#" download>PNG</a>
+  <a id="dl-svg" class="btn" href="#" download>SVG</a>
+</header>
+<main>
+  <aside id="controls" aria-label="Plot controls"><p class="loading">Loading options…</p></aside>
+  <section id="view" aria-live="polite">
+    <div id="status"></div>
+    <div id="error" role="alert" hidden></div>
+    <div class="frame"><img id="plot" alt="Habitable zone diagram" hidden></div>
+    <details id="refs"><summary>References for the plotted limits</summary><ul id="reflist"></ul></details>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
