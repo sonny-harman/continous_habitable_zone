@@ -117,3 +117,29 @@ def test_kasting93_ordering_and_wolf_toon():
     # is hotter than the 310 K limit (+12.5%) but short of the water-loss limit (+19%)
     w14, w15h, w15w = (float(LIMITS[k].seff(5780)) for k in ("wt14_hottest_stable_3d", "wt15_human_310K_3d", "wt15_water_loss_3d"))
     assert float(LIMITS["k13_moist_greenhouse"].seff(5780)) < w15h < w14 < w15w
+
+
+def test_marker_limits_match_paper_numbers():
+    """Sun-only limits retyped from the papers (AU, percent of present flux, W/m2), converted independently of limits.json."""
+    q = 1361.6 / 1366.0            # Vladilo's solar constant relative to Earth's 1366
+    expect = {
+        "vladilo13_inner_1bar": q / 0.82**2, "vladilo13_outer_1bar": q / 1.08**2,
+        "vladilo13_inner_3bar": q / 0.77**2, "vladilo13_outer_3bar": q / 1.18**2,
+        "vladilo13_inner_0p1bar": q / 0.87**2, "vladilo13_outer_0p1bar": q / 1.02**2,
+        "yang13_hottest_stable_3400K": 2600 / 1366, "yang13_hottest_stable_4500K": 2600 / 1366,
+        "abe11_land_inner": 1.70, "abe11_aqua_inner": 1.35, "abe11_land_outer": 0.77, "abe11_aqua_outer": 0.90,
+        "abe11_land_outer_hiobl": 0.58, "abe11_aqua_outer_hiobl": 0.72,
+        "goldblatt13_cloudfree_runaway": 282 / 286, "kasting88_runaway": 1.4, "kasting88_water_loss": 1.1,
+        "hart79_chz_inner": 1 / 0.958**2, "hart79_chz_outer": 1 / 1.004**2,
+        "wt15_water_loss_3d": 1619.91 / 1366, "wt15_human_310K_3d": 1531.43 / 1366,
+        "wt14_hottest_stable_3d": 1.155 * 1367 / 1366,
+    }
+    for k, v in expect.items():
+        assert float(LIMITS[k].seff(5780)) == pytest.approx(v, abs=6e-4), k
+
+
+def test_marker_sets_resolve_and_yang_rows():
+    from hzplot.plot import MARKER_SETS, parse_markers
+    for name in MARKER_SETS:
+        assert parse_markers([name])
+    assert LIMITS["yang13_hottest_stable_3400K"].marker_teff == 3400.0 and LIMITS["abe11_land_inner"].marker_teff == 0.0

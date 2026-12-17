@@ -78,10 +78,23 @@ says the temperature dependence is the quadratic through those three points; tha
 three, 3700–7200 K, normalised to 1360 W/m² and rescaled). Presets: `kasting93` (water loss to maximum greenhouse),
 `kasting93-runaway`, `kasting93-optimistic` (recent Venus to early Mars). The solar column reproduces the 0.75, 0.84, 0.95,
 1.37, 1.67 and 1.77 AU of the paper.
-Wolf & Toon (3-D, Sun only) give single numbers with no Teff dependence, so they are drawn as **markers** on the Sun's row
-(5780 K), not bands: `python hz_diagram.py --markers wolf-toon`. They are `wt15_water_loss_3d` (+19 % of 1361.27 W/m²,
-0.92 AU), `wt15_human_310K_3d` (+12.5 %, global-mean surface temperature above 310 K, 0.94 AU; Wolf & Toon 2015) and
-`wt14_hottest_stable_3d` (+15.5 % of 1367 W/m², the hottest climate their 2014 GCM held stable: a lower bound on the
-inner edge, not a threshold). `--markers` also takes any limit key (e.g. `--markers leconte13_runaway_sun`), and
-`PlotConfig.markers` / `marker_teff` do the same in code. The Wolf & Toon 2013 Archean paper has no habitable-zone limits
-and is not used.
+**Single-number limits are drawn as markers**, not bands: a gold tick at the limit's flux on the Sun's row (5780 K), with its
+label running down from it, e.g. `python hz_diagram.py --markers wolf-toon abe11`. `--markers` takes a set and/or any
+limit key (`--list-limits`), and `PlotConfig.markers` / `marker_teff` do the same in code. Sets:
+- `wolf-toon`: 3-D GCM, Sun only: water loss at +19 % of 1361.27 W/m² (0.92 AU), the 310 K human limit at +12.5 % (0.94 AU)
+  (Wolf & Toon 2015), and the hottest stable +15.5 % run (Wolf & Toon 2014; a lower bound, not a threshold).
+- `abe11`: Abe et al. 2011, 3-D land vs aqua planets, as percentages of present insolation: inner 170 % (land) and 135 % (aqua),
+  outer freezing at 77 % / 90 % (low obliquity) and 58 % / 72 % (high obliquity).
+- `vladilo` (1 bar inner/outer, 0.82 and 1.08 AU) and `vladilo-pressure` (0.1 and 3 bar: 0.87/1.02 and 0.77/1.18 AU):
+  Vladilo et al. 2013 energy-balance model, Sun only, solar constant 1361.6 W/m².
+- `yang13`: Yang, Cowan & Abbot 2013, the hottest stable tidally locked 3-D run (2600 W/m²), drawn on the 3400 K and 4500 K
+  rows of the stars they used. A lower bound on the inner edge; the 1-D M-star inner edge is ~1200 W/m².
+- `kasting88`: Kasting 1988, 1-D: rapid water loss above 1.1 S₀ ("as low as"), cloud-free runaway greenhouse at 1.4 S₀.
+- `hart79`: Hart 1979 continuously habitable zone for the Sun, 0.958–1.004 AU, as present-day flux at those distances.
+- `goldblatt13`: Goldblatt et al. 2013. The paper gives a 282 W/m² emission limit and 286 W/m² absorbed at present insolation
+  for a cloud-free steam atmosphere; the marker, 282/286 = 0.986 S⊕, is derived here, assuming absorption scales
+  linearly with insolation (documented on the entry).
+Not included: Pierrehumbert & Gaidos 2011 (H₂ greenhouse out to ~10 AU around a Sun-like star and ~1.5 AU around an early M
+dwarf, i.e. ~0.01 S⊕ and pressure dependent; far outside this diagram's flux range), the Wolf & Toon 2013 Archean paper (no
+habitable-zone limits), and Hart's mass-dependent table (its distances depend on stellar age, so converting them to flux
+for other stars is a modelling choice I haven't made).

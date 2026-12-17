@@ -1574,6 +1574,413 @@
     "note": "1619.91 / 1366"
    },
    "marker_label": "Wolf & Toon 2015: water loss (3-D)"
+  },
+  {
+   "key": "vladilo13_inner_1bar",
+   "label": "Inner edge at 1 bar (EBM, Sun)",
+   "group": "Vladilo et al. 2013 (EBM, Sun)",
+   "citation": "Vladilo et al. 2013, ApJ 767, 65",
+   "doi": "10.1088/0004-637X/767/1/65",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.48721,
+   "marker_label": "Vladilo+13 inner, 1 bar (0.82 AU)",
+   "note": "1-D energy-balance model, Sun only, Earth-like air; habitability = fraction of the surface where liquid water can exist, so the edges are model-specific and quoted to 0.01 AU. Solar constant 1361.6 W/m2. Inner edge 0.82 AU at p = 1 bar (water-loss criterion).",
+   "check": {
+    "teff": 5780,
+    "seff": 1.4824,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   },
+   "norm_wm2": 1361.6
+  },
+  {
+   "key": "vladilo13_outer_1bar",
+   "label": "Outer edge at 1 bar (EBM, Sun)",
+   "group": "Vladilo et al. 2013 (EBM, Sun)",
+   "citation": "Vladilo et al. 2013, ApJ 767, 65",
+   "doi": "10.1088/0004-637X/767/1/65",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 0.85734,
+   "marker_label": "Vladilo+13 outer, 1 bar (1.08 AU)",
+   "note": "1-D energy-balance model, Sun only, Earth-like air; habitability = fraction of the surface where liquid water can exist, so the edges are model-specific and quoted to 0.01 AU. Solar constant 1361.6 W/m2. Outer edge 1.08 AU at p = 1 bar; for an Earth-like atmosphere, not CO2-rich, hence much closer than the classical outer edge.",
+   "check": {
+    "teff": 5780,
+    "seff": 0.8546,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   },
+   "norm_wm2": 1361.6
+  },
+  {
+   "key": "vladilo13_inner_3bar",
+   "label": "Inner edge at 3 bar (EBM, Sun)",
+   "group": "Vladilo et al. 2013 (EBM, Sun)",
+   "citation": "Vladilo et al. 2013, ApJ 767, 65",
+   "doi": "10.1088/0004-637X/767/1/65",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.68663,
+   "marker_label": "Vladilo+13 inner, 3 bar (0.77 AU)",
+   "note": "1-D energy-balance model, Sun only, Earth-like air; habitability = fraction of the surface where liquid water can exist, so the edges are model-specific and quoted to 0.01 AU. Solar constant 1361.6 W/m2. Inner edge 0.77 AU at p = 3 bar (water-loss criterion).",
+   "check": {
+    "teff": 5780,
+    "seff": 1.6812,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   },
+   "norm_wm2": 1361.6
+  },
+  {
+   "key": "vladilo13_outer_3bar",
+   "label": "Outer edge at 3 bar (EBM, Sun)",
+   "group": "Vladilo et al. 2013 (EBM, Sun)",
+   "citation": "Vladilo et al. 2013, ApJ 767, 65",
+   "doi": "10.1088/0004-637X/767/1/65",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 0.71818,
+   "marker_label": "Vladilo+13 outer, 3 bar (1.18 AU)",
+   "note": "1-D energy-balance model, Sun only, Earth-like air; habitability = fraction of the surface where liquid water can exist, so the edges are model-specific and quoted to 0.01 AU. Solar constant 1361.6 W/m2. Outer edge 1.18 AU at p = 3 bar; for an Earth-like atmosphere, not CO2-rich, hence much closer than the classical outer edge.",
+   "check": {
+    "teff": 5780,
+    "seff": 0.7159,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   },
+   "norm_wm2": 1361.6
+  },
+  {
+   "key": "vladilo13_inner_0p1bar",
+   "label": "Inner edge at 0.1 bar (EBM, Sun)",
+   "group": "Vladilo et al. 2013 (EBM, Sun)",
+   "citation": "Vladilo et al. 2013, ApJ 767, 65",
+   "doi": "10.1088/0004-637X/767/1/65",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.32118,
+   "marker_label": "Vladilo+13 inner, 0.1 bar (0.87 AU)",
+   "note": "1-D energy-balance model, Sun only, Earth-like air; habitability = fraction of the surface where liquid water can exist, so the edges are model-specific and quoted to 0.01 AU. Solar constant 1361.6 W/m2. Inner edge 0.87 AU at p = 0.1 bar (water-loss criterion).",
+   "check": {
+    "teff": 5780,
+    "seff": 1.3169,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   },
+   "norm_wm2": 1361.6
+  },
+  {
+   "key": "vladilo13_outer_0p1bar",
+   "label": "Outer edge at 0.1 bar (EBM, Sun)",
+   "group": "Vladilo et al. 2013 (EBM, Sun)",
+   "citation": "Vladilo et al. 2013, ApJ 767, 65",
+   "doi": "10.1088/0004-637X/767/1/65",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 0.96117,
+   "marker_label": "Vladilo+13 outer, 0.1 bar (1.02 AU)",
+   "note": "1-D energy-balance model, Sun only, Earth-like air; habitability = fraction of the surface where liquid water can exist, so the edges are model-specific and quoted to 0.01 AU. Solar constant 1361.6 W/m2. Outer edge 1.02 AU at p = 0.1 bar; for an Earth-like atmosphere, not CO2-rich, hence much closer than the classical outer edge.",
+   "check": {
+    "teff": 5780,
+    "seff": 0.9581,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   },
+   "norm_wm2": 1361.6
+  },
+  {
+   "key": "yang13_hottest_stable_3400K",
+   "label": "Hottest stable tidally locked run, M-star, 3400 K (3-D)",
+   "group": "Yang et al. 2013 (3-D, tidally locked)",
+   "citation": "Yang, Cowan & Abbot 2013, ApJL 771, L45",
+   "doi": "10.1088/2041-8205/771/2/L45",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.90337,
+   "marker_label": "Yang+13\n3400 K star",
+   "note": "3-D GCM (CAM3) of a tidally locked Earth-like planet, blackbody star of 3400 K, fluxes 1000-2600 W/m2: the hottest run (2600 W/m2) is still clement (global-mean and substellar temperatures well below the 340 K moist-greenhouse limit), so this is a LOWER BOUND on the inner edge, not a measured threshold. The 1-D inner edge for the same M star is ~1200 W/m2 (Kopparapu+13).",
+   "check": {
+    "teff": 5780,
+    "seff": 1.9034,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   },
+   "marker_teff": 3400.0
+  },
+  {
+   "key": "yang13_hottest_stable_4500K",
+   "label": "Hottest stable tidally locked run, K-star, 4500 K (3-D)",
+   "group": "Yang et al. 2013 (3-D, tidally locked)",
+   "citation": "Yang, Cowan & Abbot 2013, ApJL 771, L45",
+   "doi": "10.1088/2041-8205/771/2/L45",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.90337,
+   "marker_label": "Yang+13\n4500 K star",
+   "note": "3-D GCM (CAM3) of a tidally locked Earth-like planet, blackbody star of 4500 K, fluxes 1000-2600 W/m2: the hottest run (2600 W/m2) is still clement (global-mean and substellar temperatures well below the 340 K moist-greenhouse limit), so this is a LOWER BOUND on the inner edge, not a measured threshold. The 1-D inner edge for the same M star is ~1200 W/m2 (Kopparapu+13).",
+   "check": {
+    "teff": 5780,
+    "seff": 1.9034,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   },
+   "marker_teff": 4500.0
+  },
+  {
+   "key": "abe11_land_inner",
+   "label": "Inner: land planet, low obliquity (3-D)",
+   "group": "Abe et al. 2011 (dry/land planets)",
+   "citation": "Abe et al. 2011, Astrobiology 11, 443",
+   "doi": "10.1089/ast.2010.0545",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.7,
+   "marker_label": "Abe+11 land planet, inner",
+   "note": "Simple 3-D GCM, Earth-sized planet, other things (CO2, rotation, pressure) unchanged, Sun only; the paper gives these as percentages of modern Earth's insolation. Liquid water stable at the poles of a low-obliquity land planet until net insolation exceeds 415 W/m2 = 170% of modern Earth.",
+   "check": {
+    "teff": 5780,
+    "seff": 1.7,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   }
+  },
+  {
+   "key": "abe11_aqua_inner",
+   "label": "Inner: aqua planet (3-D)",
+   "group": "Abe et al. 2011 (dry/land planets)",
+   "citation": "Abe et al. 2011, Astrobiology 11, 443",
+   "doi": "10.1089/ast.2010.0545",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.35,
+   "marker_label": "Abe+11 aqua planet, inner",
+   "note": "Simple 3-D GCM, Earth-sized planet, other things (CO2, rotation, pressure) unchanged, Sun only; the paper gives these as percentages of modern Earth's insolation. Aqua planet: stable until 330 W/m2 = 135% of modern Earth.",
+   "check": {
+    "teff": 5780,
+    "seff": 1.35,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   }
+  },
+  {
+   "key": "abe11_land_outer",
+   "label": "Outer: land planet, low obliquity (3-D)",
+   "group": "Abe et al. 2011 (dry/land planets)",
+   "citation": "Abe et al. 2011, Astrobiology 11, 443",
+   "doi": "10.1089/ast.2010.0545",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 0.77,
+   "marker_label": "Abe+11 land planet, outer",
+   "note": "Simple 3-D GCM, Earth-sized planet, other things (CO2, rotation, pressure) unchanged, Sun only; the paper gives these as percentages of modern Earth's insolation. Low-obliquity land planet freezes at 77% of the present solar constant.",
+   "check": {
+    "teff": 5780,
+    "seff": 0.77,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   }
+  },
+  {
+   "key": "abe11_aqua_outer",
+   "label": "Outer: aqua planet, low obliquity (3-D)",
+   "group": "Abe et al. 2011 (dry/land planets)",
+   "citation": "Abe et al. 2011, Astrobiology 11, 443",
+   "doi": "10.1089/ast.2010.0545",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 0.9,
+   "marker_label": "Abe+11 aqua planet, outer",
+   "note": "Simple 3-D GCM, Earth-sized planet, other things (CO2, rotation, pressure) unchanged, Sun only; the paper gives these as percentages of modern Earth's insolation. Aqua planet freezes at 90%.",
+   "check": {
+    "teff": 5780,
+    "seff": 0.9,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   }
+  },
+  {
+   "key": "abe11_land_outer_hiobl",
+   "label": "Outer: land planet, high obliquity (3-D)",
+   "group": "Abe et al. 2011 (dry/land planets)",
+   "citation": "Abe et al. 2011, Astrobiology 11, 443",
+   "doi": "10.1089/ast.2010.0545",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 0.58,
+   "marker_label": "Abe+11 land, high obliquity",
+   "note": "Simple 3-D GCM, Earth-sized planet, other things (CO2, rotation, pressure) unchanged, Sun only; the paper gives these as percentages of modern Earth's insolation. High-obliquity land planet freezes at 58% (poles are the last refuge).",
+   "check": {
+    "teff": 5780,
+    "seff": 0.58,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   }
+  },
+  {
+   "key": "abe11_aqua_outer_hiobl",
+   "label": "Outer: aqua planet, high obliquity (3-D)",
+   "group": "Abe et al. 2011 (dry/land planets)",
+   "citation": "Abe et al. 2011, Astrobiology 11, 443",
+   "doi": "10.1089/ast.2010.0545",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 0.72,
+   "marker_label": "Abe+11 aqua, high obliquity",
+   "note": "Simple 3-D GCM, Earth-sized planet, other things (CO2, rotation, pressure) unchanged, Sun only; the paper gives these as percentages of modern Earth's insolation. High-obliquity aqua planet freezes at 72%.",
+   "check": {
+    "teff": 5780,
+    "seff": 0.72,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   }
+  },
+  {
+   "key": "goldblatt13_cloudfree_runaway",
+   "label": "Cloud-free runaway greenhouse (derived: 282/286)",
+   "group": "Goldblatt et al. 2013",
+   "citation": "Goldblatt et al. 2013, Nature Geosci. 6, 661",
+   "doi": "10.1038/ngeo1892",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 0.98601,
+   "marker_label": "Goldblatt+13 cloud-free runaway (derived)",
+   "note": "DERIVED here, not a number in the paper: for a cloud-free pure-steam atmosphere the thermal emission limit is 282 W/m2 and 286 W/m2 of sunlight is absorbed at the present solar flux, so absorbed = emitted at 282/286 = 0.986 of present insolation, assuming absorption scales linearly with insolation. The paper itself states that Earth without clouds would be in runaway, and that clouds must give net cooling to keep Earth temperate.",
+   "check": {
+    "teff": 5780,
+    "seff": 0.986,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   }
+  },
+  {
+   "key": "kasting88_runaway",
+   "label": "Runaway greenhouse (cloud-free, saturated)",
+   "group": "Kasting 1988 (1-D)",
+   "citation": "Kasting 1988, Icarus 74, 472",
+   "doi": "10.1016/0019-1035(88)90116-9",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.4,
+   "marker_label": "Kasting 1988 runaway (1.4 S0)",
+   "note": "Abstract: for fully saturated, cloud-free conditions the critical solar flux for runaway greenhouse is 1.4 times the present flux at Earth's orbit.",
+   "check": {
+    "teff": 5780,
+    "seff": 1.4,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   }
+  },
+  {
+   "key": "kasting88_water_loss",
+   "label": "Rapid water loss (as low as)",
+   "group": "Kasting 1988 (1-D)",
+   "citation": "Kasting 1988, Icarus 74, 472",
+   "doi": "10.1016/0019-1035(88)90116-9",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.1,
+   "marker_label": "Kasting 1988 water loss (1.1 S0)",
+   "note": "Abstract: the critical solar flux above which water is rapidly lost could be as low as 1.1 S0.",
+   "check": {
+    "teff": 5780,
+    "seff": 1.1,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   }
+  },
+  {
+   "key": "hart79_chz_inner",
+   "label": "Continuously habitable zone, inner (Sun)",
+   "group": "Hart 1979",
+   "citation": "Hart 1979, Icarus 37, 351",
+   "doi": "10.1016/0019-1035(79)90141-6",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.0896,
+   "marker_label": "Hart 1979 CHZ inner (0.958 AU)",
+   "note": "Hart's continuously habitable zone for the Sun (Tables II-III): 0.958-1.004 AU, i.e. present-day flux at those distances. Inner edge: no runaway greenhouse in the planet's early history.",
+   "check": {
+    "teff": 5780,
+    "seff": 1.0896,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   }
+  },
+  {
+   "key": "hart79_chz_outer",
+   "label": "Continuously habitable zone, outer (Sun)",
+   "group": "Hart 1979",
+   "citation": "Hart 1979, Icarus 37, 351",
+   "doi": "10.1016/0019-1035(79)90141-6",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 0.99205,
+   "marker_label": "Hart 1979 CHZ outer (1.004 AU)",
+   "note": "Hart's continuously habitable zone for the Sun: outer edge 1.004 AU (runaway glaciation after the oxidizing atmosphere develops).",
+   "check": {
+    "teff": 5780,
+    "seff": 0.992,
+    "tol": 0.0005,
+    "note": "paper value converted to S/S_earth (1366 W/m2)"
+   }
   }
  ]
 }

@@ -142,7 +142,17 @@ class PlotConfig:
     dark: bool = True                      # dark background, white text
 
 
-MARKER_SETS = {"wolf-toon": ["wt15_human_310K_3d", "wt14_hottest_stable_3d", "wt15_water_loss_3d"]}
+MARKER_SETS = {
+    "wolf-toon": ["wt15_human_310K_3d", "wt14_hottest_stable_3d", "wt15_water_loss_3d"],
+    "vladilo": ["vladilo13_inner_1bar", "vladilo13_outer_1bar"],
+    "vladilo-pressure": ["vladilo13_inner_0p1bar", "vladilo13_inner_3bar", "vladilo13_outer_0p1bar", "vladilo13_outer_3bar"],
+    "yang13": ["yang13_hottest_stable_3400K", "yang13_hottest_stable_4500K"],
+    "abe11": ["abe11_land_inner", "abe11_aqua_inner", "abe11_land_outer", "abe11_aqua_outer",
+              "abe11_land_outer_hiobl", "abe11_aqua_outer_hiobl"],
+    "kasting88": ["kasting88_water_loss", "kasting88_runaway"],
+    "hart79": ["hart79_chz_inner", "hart79_chz_outer"],
+    "goldblatt13": ["goldblatt13_cloudfree_runaway"],
+}
 
 
 def parse_markers(items):
@@ -221,21 +231,32 @@ def _make_figure(cfg, ax=None):
         d = cfg.pt_per_rearth * (p.radius if p.radius else 1.0)
         ax.scatter(p.flux, p.teff, s=d**2, marker="o", color=st["color"], zorder=5,
                    edgecolor=BG if cfg.dark else "k", linewidth=0.6)
-    # single-value markers (e.g. Wolf & Toon 3-D thresholds, which are Sun-only numbers): a tick on the Sun's row,
-    # labelled by horizontal text stacked beside it on leader lines that fan out without crossing
+    # single-value markers (Sun-only numbers etc.): a tick at the limit's flux on its Teff row (the Sun's by default).
+    # Sun-row ticks get horizontal labels stacked below them, each on a vertical leader and running toward lower flux;
+    # the leftmost tick takes the farthest row, so no leader crosses another label. Ticks on other rows (e.g. the
+    # 3400 K star of Yang+13) get a short centred label above.
     mk_col = "#ffd166" if cfg.dark else "#8a5a00"
-    mk = sorted(((float(hz_flux(LIMITS[k], cfg.marker_teff)), LIMITS[k]) for k in cfg.markers),
-                key=lambda m: -m[0] if cfg.invert_x else m[0])         # leftmost tick first
-    for n, (x, lim) in enumerate(mk):
-        ax.plot([x, x], [cfg.marker_teff - 110, cfg.marker_teff + 110], color=mk_col, lw=2.0, solid_capstyle="butt", zorder=6)
+    mk = [(float(hz_flux(LIMITS[k], LIMITS[k].marker_teff or cfg.marker_teff)), LIMITS[k]) for k in cfg.markers]
+    halo = [pe.withStroke(linewidth=2, foreground=BG)] if cfg.dark else None
+    sun = sorted((m for m in mk if not m[1].marker_teff), key=lambda m: -m[0] if cfg.invert_x else m[0])   # leftmost first
+    for n, (x, lim) in enumerate(sun):
+        y = cfg.marker_teff
+        ax.plot([x, x], [y - 110, y + 110], color=mk_col, lw=2.0, solid_capstyle="butt", zorder=6)
         if cfg.show_labels:
-            xs = [m[0] for m in mk]
-            xt = max(xs) * 1.04 if cfg.invert_x else min(xs) / 1.04    # text ends just outside the outermost tick
-            t = ax.annotate(lim.marker_label or lim.label, xy=(x, cfg.marker_teff - 120), xytext=(xt, cfg.marker_teff - 330 - 210 * n),
-                            ha="right" if cfg.invert_x else "left", va="center", fontsize=7.5, color=mk_col, zorder=7,
-                            arrowprops=dict(arrowstyle="-", color=mk_col, lw=0.7, shrinkA=2, shrinkB=0))
-            if cfg.dark:
-                t.set_path_effects([pe.withStroke(linewidth=2, foreground=BG)])
+            row = y - 150 - 150 * (len(sun) - n)                        # leftmost (n = 0) is the farthest row
+            t = ax.annotate("  " + (lim.marker_label or lim.label), xy=(x, y - 110), xytext=(x, row), textcoords="data",
+                            ha="left" if cfg.invert_x else "right", va="center", fontsize=7, color=mk_col, zorder=7,
+                            arrowprops=dict(arrowstyle="-", color=mk_col, lw=0.7, shrinkA=0, shrinkB=0, relpos=(0, 0.5)))
+            if halo:
+                t.set_path_effects(halo)
+    for x, lim in (m for m in mk if m[1].marker_teff):
+        y = lim.marker_teff
+        ax.plot([x, x], [y - 110, y + 110], color=mk_col, lw=2.0, solid_capstyle="butt", zorder=6)
+        if cfg.show_labels:
+            t = ax.text(x, y + 150, lim.marker_label or lim.label, ha="center", va="bottom", fontsize=7, color=mk_col,
+                        zorder=7, linespacing=1.1)
+            if halo:
+                t.set_path_effects(halo)
     pending = [p for p in planets if cfg.show_labels and (p.group != "Archive" or cfg.label_archive)]
 
     ax.set_xscale("log" if cfg.log_x else "linear")

@@ -43,6 +43,7 @@ class Limit:
     mass_earth: float | None = None       # planet mass the limit was computed for, if specified
     check: dict | None = None
     note: str = ""
+    marker_teff: float = 0.0           # Teff row for --markers; 0 -> the Sun (PlotConfig.marker_teff)
     marker_label: str = ""             # short text when drawn as a single-value marker (--markers)
     norm_wm2: float = 1366.0              # flux unit the paper's S_eff is expressed in (W/m^2)
 
