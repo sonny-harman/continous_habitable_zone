@@ -17,6 +17,7 @@ def main_sequence(path=_CSV):
         "teff": np.array([float(r["teff_K"]) for r in rows]),
         "lum": np.array([float(r["lum_Lsun"]) for r in rows]),
         "mass": np.array([float(r["mass_Msun"]) for r in rows]),
+        "radius": np.array([float(r["radius_Rsun"]) for r in rows]),
     }
 
 
@@ -28,11 +29,6 @@ def star_from_teff(teff, table=None):
     lum = 10 ** PchipInterpolator(t["teff"], np.log10(t["lum"]))(x)
     mass = PchipInterpolator(t["teff"], t["mass"])(x)
     return lum, mass
-
-
-def radius_from_lum_teff(lum, teff):
-    """Stellar radius (Rsun) from L = 4 pi R^2 sigma T^4:  R = sqrt(L) / (T/5772 K)^2."""
-    return np.sqrt(lum) / (np.asarray(teff, dtype=float) / 5772.0) ** 2
 
 
 def teff_to_rgb(teff, saturation=2.2):

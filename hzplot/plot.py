@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from matplotlib.text import Text as _Text
 
 from .limits import LIMITS, hz_flux, S_EARTH
-from .stars import main_sequence, radius_from_lum_teff, teff_to_rgb
+from .stars import main_sequence, teff_to_rgb
 from .planets import Planet, load_planets
 
 
@@ -37,7 +37,7 @@ class PlotConfig:
     show_legend: bool = False              # band legend
     show_stars: bool = True                # example host stars drawn left of the y axis, to scale
     star_spts: tuple = ("G2V", "K5V", "M0V", "M3V", "M5V", "M7V")
-    star_pt_per_rsun: float = 34.0         # circle diameter (pt) per solar radius
+    star_pt_per_rsun: float = 46.0         # circle diameter (pt) per solar radius
     show_size_legend: bool = True          # planet-radius key, upper right
     size_legend_radii: tuple = (0.5, 1.0, 1.5)   # Earth radii
     label_archive: bool = True             # label archive planets by name
@@ -63,7 +63,7 @@ def make_figure(cfg: PlotConfig | None = None, ax=None):
     if ax is None:
         fig = plt.figure(figsize=cfg.figsize, constrained_layout=True)
         if cfg.show_stars:
-            gs = fig.add_gridspec(1, 2, width_ratios=[0.11, 1])
+            gs = fig.add_gridspec(1, 2, width_ratios=[0.14, 1])
             ax_star = fig.add_subplot(gs[0])
             ax = fig.add_subplot(gs[1], sharey=ax_star)
         else:
@@ -193,8 +193,7 @@ def _draw_stars(ax_star, cfg):
     t = main_sequence()
     for spt in cfg.star_spts:
         i = t["spt"].index(spt)
-        teff, lum = t["teff"][i], t["lum"][i]
-        r = float(radius_from_lum_teff(lum, teff))
+        teff, r = t["teff"][i], float(t["radius"][i])
         ax_star.scatter(0, teff, s=(cfg.star_pt_per_rsun * r) ** 2, color=teff_to_rgb(teff),
                         edgecolor="k", linewidth=0.5, clip_on=False, zorder=3)
         ax_star.annotate(f"{spt}\n{r:.2g} R$_\\odot$", (0, teff), xytext=(0, -(cfg.star_pt_per_rsun * r) / 2 - 3),
