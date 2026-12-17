@@ -4,6 +4,8 @@ To add a paper's limits, add entries to limits.json -- no code changes needed. K
   polynomial : S_eff = s0 + a*T + b*T^2 + c*T^3 + d*T^4, T = Teff - 5780 K   (Kopparapu-style)
   table      : S_eff given at (teff, s) points, interpolated (PCHIP) between them
   fixed      : one S_eff for every star
+  distance_powerlaw : Zsom et al. 2013 form d[AU] = d0 * L^s, with L(Teff) from the package's main-sequence
+               table (hzplot/data/main_sequence.csv), so S_eff = L^(1-2s) / d0^2
   distance_quadratic : Selsis et al. 2007 form l[AU] = l0 - a*T - b*T^2 (T = Teff - t_ref) for L = 1 Lsun,
                converted to S_eff = 1 / l^2
 A paper's S_eff may be normalised to a different solar constant (`norm_wm2`, e.g. 1360 W/m^2 for
@@ -53,6 +55,11 @@ class Limit:
             t = teff - T_SUN
             c = self.coeffs
             return c["s0"] + c["a"] * t + c["b"] * t**2 + c["c"] * t**3 + c["d"] * t**4
+        if self.kind == "distance_powerlaw":
+            from .stars import star_from_teff          # lazy import: stars.py has no dependency on limits
+            c = self.coeffs
+            lum, _ = star_from_teff(teff)
+            return np.asarray(lum) ** (1.0 - 2.0 * c["s"]) / c["d0"] ** 2
         if self.kind == "distance_quadratic":
             c = self.coeffs
             t = teff - c.get("t_ref", 5700.0)

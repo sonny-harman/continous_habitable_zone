@@ -1281,6 +1281,74 @@
     "tol": 0.002,
     "note": "solar distance implied by the paper's Seff(Sun)"
    }
+  },
+  {
+   "key": "zsom13_dry_albedo0p2",
+   "label": "Inner: dry planet, surface albedo 0.2, 1% humidity",
+   "group": "Zsom et al. 2013 (dry planets)",
+   "citation": "Zsom et al. 2013, ApJ 778, 109 (Eq. 12)",
+   "doi": "10.1088/0004-637X/778/2/109",
+   "kind": "distance_powerlaw",
+   "teff_range": [
+    2650,
+    7200
+   ],
+   "coeffs": {
+    "d0": 0.59,
+    "s": 0.495
+   },
+   "note": "1-D inner-edge fit for hot desert worlds (surface albedo 0.2, 1% relative humidity): d_in = 0.59 AU * L^0.495. The paper gives the fit in luminosity, not Teff; Teff is mapped to L with this package's approximate main-sequence table. Not a conservative limit: a 'minimum inner-edge distance' for dry planets. Fit calibrated for nominal atmosphere (Table 1 of the paper).",
+   "check": {
+    "teff": 5770,
+    "lum": 1.0,
+    "distance_au": 0.59,
+    "tol": 0.002,
+    "note": "d_in at L = 1 Lsun quoted in the paper (G2V = 5770 K has L = 1.0 in the main-sequence table)"
+   }
+  },
+  {
+   "key": "zsom13_dry_albedo0p8",
+   "label": "Inner: dry planet, surface albedo 0.8, 1% humidity",
+   "group": "Zsom et al. 2013 (dry planets)",
+   "citation": "Zsom et al. 2013, ApJ 778, 109 (Eq. 12)",
+   "doi": "10.1088/0004-637X/778/2/109",
+   "kind": "distance_powerlaw",
+   "teff_range": [
+    2650,
+    7200
+   ],
+   "coeffs": {
+    "d0": 0.38,
+    "s": 0.474
+   },
+   "note": "1-D inner-edge fit for hot desert worlds (surface albedo 0.8, 1% relative humidity): d_in = 0.38 AU * L^0.474. The paper gives the fit in luminosity, not Teff; Teff is mapped to L with this package's approximate main-sequence table. Not a conservative limit: a 'minimum inner-edge distance' for dry planets. Fit calibrated for nominal atmosphere (Table 1 of the paper).",
+   "check": {
+    "teff": 5770,
+    "lum": 1.0,
+    "distance_au": 0.38,
+    "tol": 0.002,
+    "note": "d_in at L = 1 Lsun quoted in the paper (G2V = 5770 K has L = 1.0 in the main-sequence table)"
+   }
+  },
+  {
+   "key": "leconte13_runaway_sun",
+   "label": "Inner: 3-D runaway greenhouse (Sun only, flat in Teff)",
+   "group": "Leconte et al. 2013 (3-D)",
+   "citation": "Leconte et al. 2013, Nature 504, 268",
+   "doi": "10.1038/nature12827",
+   "kind": "fixed",
+   "teff_range": [
+    2600,
+    7200
+   ],
+   "s": 1.0981,
+   "note": "The paper gives one number: the 3-D runaway-greenhouse threshold for Earth is an incident (mean, S/4) flux of ~375 W/m2 (= S/4), i.e. S = 4*375/1366 = 1.098 S_earth. It gives no dependence on stellar Teff, so this is drawn flat; for a Teff-dependent version scaled from Leconte see r18_leconte_inner (Ramirez & Kaltenegger 2018) or Kopparapu 2014.",
+   "check": {
+    "teff": 5780,
+    "seff": 1.098,
+    "tol": 0.001,
+    "note": "375 W/m2 x 4 / 1366 W/m2"
+   }
   }
  ]
 }

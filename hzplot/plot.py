@@ -66,6 +66,11 @@ PRESETS["r18-classical"] = Band("r18_leconte_inner", "r18_max_greenhouse",
                                 "Classical HZ (Ramirez & Kaltenegger 2018, revised)", **_BLUE)
 PRESETS["r18-empirical"] = Band("r18_recent_venus", "r18_early_mars",
                                 "Empirical HZ (Ramirez & Kaltenegger 2018, revised)", **_BLUE)
+for _a in ("0p2", "0p8"):
+    PRESETS[f"zsom-dry-{_a}"] = Band(f"zsom13_dry_albedo{_a}", "k13_maximum_greenhouse",
+                                     f"Dry-planet inner edge, albedo {_a.replace('p', '.')} (Zsom+13 inner, Kopparapu+13 outer)", **_BLUE)
+PRESETS["leconte-3d"] = Band("leconte13_runaway_sun", "k13_maximum_greenhouse",
+                             "3-D runaway greenhouse inner edge (Leconte+13, Sun only; Kopparapu+13 outer)", **_BLUE)
 _CYCLE = ["#2ec4b6", "#c77dff", "#ffb703", "#ff7096", "#9bde5a", "#ff8c42"]     # colours for custom/compared bands
 
 

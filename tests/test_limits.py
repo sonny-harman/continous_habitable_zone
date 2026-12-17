@@ -20,7 +20,7 @@ def test_positive_and_smooth(lim):
     t = np.linspace(*lim.teff_range, 200)
     s = lim.seff(t)
     assert (s > 0).all()
-    assert np.abs(np.diff(s, 2)).max() < 0.01          # no wiggles
+    assert np.abs(np.diff(s, 2)).max() < 0.01 * np.median(s)   # no wiggles (relative: Zsom limits sit at 3-7 S_earth)
 
 
 def test_2014_close_to_2013():
@@ -87,3 +87,12 @@ def test_selsis_cloud_cover_ordering():
     o0, o50, o100 = (LIMITS[f"selsis07_outer_{c}cloud"].seff(t) for c in ("0", "50", "100"))
     assert (i0 < i50).all() and (i50 < i100).all()
     assert (o0 > o50).all() and (o50 > o100).all()
+
+
+def test_zsom_dry_ordering_and_leconte():
+    """High-albedo dry planets can sit much closer (higher flux) than low-albedo; Leconte 3-D is just beyond Kopparapu's runaway."""
+    import numpy as np
+    t = np.linspace(3000, 6800, 30)
+    assert (LIMITS["zsom13_dry_albedo0p8"].seff(t) > LIMITS["zsom13_dry_albedo0p2"].seff(t)).all()
+    assert (LIMITS["zsom13_dry_albedo0p2"].seff(t) > LIMITS["k13_runaway_greenhouse"].seff(t)).all()   # dry limit is inside the runaway edge
+    assert abs(float(LIMITS["leconte13_runaway_sun"].seff(5780)) - 1.098) < 0.001
